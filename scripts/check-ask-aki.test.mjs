@@ -19,7 +19,7 @@ const options = extras => ({ config, sessionId, message: ' What is ActPass? ', .
 test('checked-in configuration validates and carries no secrets', async () => {
   const saved = JSON.parse(await fs.readFile(new URL('../assets/ask-aki-config.json', import.meta.url)));
   assert.deepEqual(Object.keys(saved).sort(), ['embedId', 'enabled', 'serverUrl']);
-  assert.deepEqual(validateConfig(saved), { enabled: true, serverUrl: 'https://212.47.73.57', embedId: saved.embedId });
+  assert.deepEqual(validateConfig(saved), { enabled: true, serverUrl: 'https://212.47.73.57/aki', embedId: saved.embedId });
 });
 test('fail closed for missing or non-boolean activation', () => {
   for (const value of [undefined, {}, { enabled: 'true' }, { enabled: false }]) assert.deepEqual(validateConfig(value), { enabled: false });
@@ -175,4 +175,22 @@ test('a blocked claim never reaches the caller, even mid-stream', async () => {
   assert.equal(result.text, BLOCKED_ANSWER);
   assert.deepEqual(result.sources, []);
   for (const shown of seen) assert.doesNotMatch(shown, /ISO 27001/);
+});
+
+
+test('Aki namespace is preserved in chat requests with either trailing-slash form', async () => {
+  for (const suffix of ['/aki', '/aki/']) {
+    const namespaced = { ...config, serverUrl: `https://chat.example.test${suffix}` };
+    await sendQuestion(options({ config: namespaced, fetchImpl: async (url, init) => {
+      assert.equal(url, `https://chat.example.test/aki/api/embed/${config.embedId}/stream-chat`);
+      assert.equal(init.credentials, 'omit');
+      return response(frame({ type: 'textResponse', textResponse: 'Public answer', close: true }));
+    }}));
+  }
+});
+
+test('namespace support does not permit arbitrary API paths or encoded separators', () => {
+  for (const path of ['/aki/api', '/other', '/aki%2f', '//aki', '/aki//']) {
+    assert.throws(() => validateConfig({ ...config, serverUrl: `https://chat.example.test${path}` }));
+  }
 });

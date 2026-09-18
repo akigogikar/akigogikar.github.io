@@ -18,10 +18,10 @@ const PUBLIC_HOSTS = new Set(['akigogikar.com', 'onenew.ai', 'actpass.org', 'men
 export function validateConfig(config) {
   if (config?.enabled !== true) return { enabled: false };
   const url = new URL(config.serverUrl);
-  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || url.pathname !== '/' || !UUID.test(config.embedId)) {
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || !['/', '/aki', '/aki/'].includes(url.pathname) || !UUID.test(config.embedId)) {
     throw new Error('Invalid public embed configuration.');
   }
-  return { enabled: true, serverUrl: url.origin, embedId: config.embedId };
+  return { enabled: true, serverUrl: url.origin + url.pathname.replace(/\/$/, ''), embedId: config.embedId };
 }
 
 // A 2B model cannot be trusted to refuse these by instruction alone: probed 2026-09-11, it restated
