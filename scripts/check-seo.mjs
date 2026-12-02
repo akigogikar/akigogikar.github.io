@@ -1,12 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
+import { writingPages } from "./writing-pages.mjs";
 
 try {
   const root = path.resolve(import.meta.dirname, "..");
-  const pages = ["index.html", "press/index.html"];
+  const pages = ["index.html", "press/index.html", ...writingPages];
   const errors = [];
 
-  // ponytail: regex is enough for two hand-authored static pages; use an HTML
+  // ponytail: regex is enough for these hand-authored static pages; use an HTML
   // parser if the site moves to templates or starts accepting untrusted HTML.
   for (const relative of pages) {
     const file = path.join(root, relative);
@@ -31,12 +32,13 @@ try {
       }
     }
 
-    for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-      const raw = match[1]?.split(/[?#]/, 1)[0] ?? "";
-      if (!raw || raw === "/") continue;
-      const local = path.join(root, raw.replace(/^\//, ""));
-      const exists = fs.existsSync(local) || fs.existsSync(path.join(local, "index.html"));
-      if (!exists) errors.push(`${relative}: missing local target ${raw}`);
+    for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = new URL(match[1], `https://akigogikar.com/${relative}`);
+      if (target.origin !== "https://akigogikar.com") continue;
+      const fileName = target.pathname.endsWith("/") ? target.pathname + "index.html" : target.pathname;
+      if (!fs.existsSync(path.join(root, fileName))) {
+        errors.push(`${relative}: missing local target ${target.pathname}`);
+      }
     }
   }
 
@@ -44,7 +46,7 @@ try {
   if (!robots.includes("Sitemap: https://akigogikar.com/sitemap.xml")) errors.push("robots.txt: sitemap declaration missing");
 
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
-  for (const page of ["https://akigogikar.com/", "https://akigogikar.com/press/"]) {
+  for (const page of pages.map(file => "https://akigogikar.com/" + file.replace(/index\.html$/, ""))) {
     if (!sitemap.includes(`<loc>${page}</loc>`)) errors.push(`sitemap.xml: missing ${page}`);
   }
 

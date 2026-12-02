@@ -509,6 +509,7 @@ footer a { color: rgba(255, 255, 255, 0.68); }
 
 @media (max-width: 860px) {
   nav a:not(.nav-cta) { display: none; }
+  nav a.writing-nav { display: inline-flex; }
   .hero-meta { grid-template-columns: 1fr; }
   .section-heading, .about { grid-template-columns: 1fr; }
   .section-heading { gap: 1.25rem; }

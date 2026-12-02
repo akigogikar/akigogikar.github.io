@@ -2,10 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://akigogikar.com/</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://akigogikar.com/press/</loc>
     <lastmod>2026-09-04</lastmod>
   </url>
+  <url><loc>https://akigogikar.com/writing/</loc></url>
+  <url><loc>https://akigogikar.com/writing/three-chairs/</loc></url>
+  <url><loc>https://akigogikar.com/writing/forecast-without-the-date/</loc></url>
+  <url><loc>https://akigogikar.com/writing/the-idle-dial/</loc></url>
+  <url><loc>https://akigogikar.com/writing/a-library-still-arriving/</loc></url>
+  <url><loc>https://akigogikar.com/writing/somewhere-to-put-an-idea/</loc></url>
+  <url><loc>https://akigogikar.com/writing/permission-to-ask-again/</loc></url>
+  <url><loc>https://akigogikar.com/writing/one-paragraph/</loc></url>
 </urlset>

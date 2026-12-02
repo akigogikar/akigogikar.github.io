@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The dial that did nothing | Aki Gogikar</title>
+    <meta name="description" content="I gave a training algorithm a dial for how carefully it should step. Turning it a hundredfold produced exactly the same path.">
+    <meta name="author" content="Akhilesh Gogikar">
+    <meta name="theme-color" content="#173b39">
+    <link rel="canonical" href="https://akigogikar.com/writing/the-idle-dial/">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The dial that did nothing">
+    <meta property="og:description" content="I gave a training algorithm a dial for how carefully it should step. Turning it a hundredfold produced exactly the same path.">
+    <meta property="og:url" content="https://akigogikar.com/writing/the-idle-dial/">
+    <meta property="og:image" content="https://akigogikar.com/assets/linearity-cover-art.jpg">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../writing.css">
+  </head>
+  <body class="journal">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="signature" href="../../index.html"><img src="../../assets/favicon.svg" alt="" width="30" height="30">Aki Gogikar</a>
+      <nav aria-label="Writing navigation">
+        <a href="../index.html#essays">Essays</a>
+        <a href="../index.html#archive">Public archive</a>
+      </nav>
+    </header>
+    <main id="main" class="essay-page">
+      <article>
+        <header class="essay-head">
+          <a class="back" href="../index.html">← The 2026 notebook</a>
+          <p class="kicker">Machine learning</p>
+          <h1>The dial that did nothing</h1>
+          <p class="byline">Akhilesh Gogikar <span aria-hidden="true">·</span> Written <time datetime="2026-12-02">December 2, 2026</time></p>
+        </header>
+        <div class="prose">
+          <p>In a July experiment I changed an optimizer’s error tolerance by a factor of a hundred. The training runs followed the same path, down to the bits. It was an unusually legible answer to a question I had taken too long to ask. When did the controller actually intervene?</p>
+          <p>An optimizer adjusts a model in small steps. My version could compare estimates of a step and decide how far to go next. It also cost several gradient evaluations to take one step. Giving my method and ordinary Adam the same number of steps would quietly grant mine a larger budget. I counted gradient evaluations instead. Under that comparison, the first version lost on training loss. Its error estimate kept telling it to grow, and its step size sat against the ceiling almost the entire time.</p>
+          <p>After I changed how the error was measured and let the controller reject a bad step, one full-batch experiment reached roughly forty times lower training loss than tuned Adam. That is a big enough number to put in a headline. It is also a number about fitting examples the model has already seen. The advantage was sensitive to the starting step size and did not produce a corresponding win on held-out examples.</p>
+          <p>The plot I now want beside any adaptive algorithm is a plain record of the decisions it took. How often did the controller shorten a step? When did it reject one? Looking at the final score alone, I could have spent another week tuning a dial that was effectively disconnected.</p>
+        </div>
+        <footer class="essay-source">
+          <p>A reflection on my July 16, 2026 arXiv paper.</p>
+          <ul><li><a href="https://arxiv.org/abs/2607.14516">Read the July paper</a></li><li><a href="https://github.com/akigogikar/RK4Optimizer">Inspect the code and results</a></li></ul>
+        </footer>
+      </article>
+      <a class="continue" href="../a-library-still-arriving/index.html">Next essay · A library that is still arriving <span aria-hidden="true">→</span></a>
+    </main>
+    <footer class="colophon"><a href="../../index.html">Aki Gogikar</a><a href="../../privacy/index.html">Privacy</a></footer>
+  </body>
+</html>
