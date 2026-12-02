@@ -72,6 +72,7 @@ export function setupBooking(config) {
     if (['booked', 'conflict', 'expired', 'denied'].includes(result.state)) {
       terminal = true;
       try { sessionStorage.removeItem(storageKey); } catch {}
+      if (result.state === 'booked') window.dispatchEvent(new Event('ask-aki-booking-confirmed'));
     }
   }
   panel.hidden = false;

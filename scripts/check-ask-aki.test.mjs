@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { setupBooking } from '../assets/ask-aki-booking.mjs';
 import { sendQuestion, readSSE, validateConfig, publicSources, composeMessage, sanitizeAnswer, BLOCKED_ANSWER, MAX_ATTACHMENT_CHARS } from '../assets/ask-aki-transport.mjs';
 
@@ -36,7 +37,10 @@ test('booking confirmation survives reload without storing contact details', asy
     setItem: (id, value) => storage.set(id, value),
     removeItem: id => storage.delete(id),
   } });
-  t.after(() => { delete globalThis.document; delete globalThis.sessionStorage; });
+  const signals = [];
+  Object.defineProperty(globalThis, 'window', { configurable: true,
+    value: { dispatchEvent: event => signals.push(event.type) } });
+  t.after(() => { delete globalThis.document; delete globalThis.sessionStorage; delete globalThis.window; });
   setupBooking(config);
   element('slot').value = '2030-01-01T10:00:00Z';
   element('email').value = 'guest@example.invalid';
@@ -53,6 +57,30 @@ test('booking confirmation survives reload without storing contact details', asy
   assert.match(element('result').textContent, /meeting is booked/);
   assert.equal(storage.size, 0);
   assert.equal(element('submit').disabled, true);
+  assert.deepEqual(signals, ['ask-aki-booking-confirmed']);
+});
+
+test('Ask Aki conversion events are consent gated and carry no form details', async () => {
+  const script = await fs.readFile(new URL('../assets/analytics.js', import.meta.url), 'utf8');
+  for (const value of ['accepted', 'rejected', null]) {
+    const handlers = new Map();
+    const window = { addEventListener: (name, listener) => handlers.set(name, listener) };
+    const element = () => ({ setAttribute() {}, querySelectorAll: () => [] });
+    runInNewContext(script, {
+      window,
+      location: { hostname: 'akigogikar.com', pathname: '/' },
+      localStorage: { getItem: () => JSON.stringify({ value, at: Date.now() }) },
+      document: { createElement: element, querySelectorAll: () => [], cookie: '',
+        head: { appendChild() {} }, body: { appendChild() {} } },
+    });
+    handlers.get('ask-aki-inquiry-received')?.({ detail: { email: 'guest@example.invalid' } });
+    handlers.get('ask-aki-booking-confirmed')?.({ detail: { token: 'private' } });
+    const events = Array.from(window.dataLayer ?? [], args => Array.from(args))
+      .filter(args => String(args[1]).startsWith('ask_aki_'));
+    assert.deepEqual(events, value === 'accepted'
+      ? [['event', 'ask_aki_inquiry_received'], ['event', 'ask_aki_booking_confirmed']]
+      : []);
+  }
 });
 const frame = event => `data: ${JSON.stringify(event)}\n\n`;
 function stream(text, chunkSize = 7) {

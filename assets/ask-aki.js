@@ -1,7 +1,7 @@
 // Bump the ?v= on this import AND on both ask-aki tags in index.html whenever these files change,
 // otherwise returning visitors run cached JS against new markup.
-import { sendQuestion, validateConfig, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=8';
-import { setupBooking } from './ask-aki-booking.mjs?v=2';
+import { sendQuestion, validateConfig, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=9';
+import { setupBooking } from './ask-aki-booking.mjs?v=3';
 
 const panel = document.getElementById('ask-aki');
 const $ = id => document.getElementById(id);
@@ -126,6 +126,7 @@ function setupInquiry() {
       form.reset();
       previous = operationId = undefined;
       notice.textContent = 'Your inquiry was sent to Aki.';
+      window.dispatchEvent(new Event('ask-aki-inquiry-received'));
     } catch {
       notice.textContent = 'We couldn’t confirm delivery. Retry this inquiry or email Aki directly.';
     } finally {
