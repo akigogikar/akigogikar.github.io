@@ -40,7 +40,7 @@
     <title>Aki Gogikar | Private AI Built Around Organizations</title>
     <link rel="stylesheet" href="styles.css?v=6">
     <link rel="stylesheet" href="assets/ask-aki.css?v=7">
-    <script type="module" src="assets/ask-aki.js?v=7"></script>
+    <script type="module" src="assets/ask-aki.js?v=9"></script>
     <!-- Keep this block byte-identical to jsonld.json (minus _-prefixed keys). -->
     <script type="application/ld+json">
       {
@@ -116,7 +116,7 @@
       }
     </script>
     <link rel="stylesheet" href="/assets/analytics.css">
-    <script defer src="/assets/analytics.js"></script>
+    <script defer src="/assets/analytics.js?v=2"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -411,9 +411,43 @@
             <button type="button" data-aki-question="What research has Aki published?"><span><strong>Explore my research</strong><small>Papers, code, and ideas</small></span><span aria-hidden="true">↗</span></button>
             <button type="button" data-aki-question="How can I discuss a private AI project with Aki?"><span><strong>Have a project in mind?</strong><small>Find a good starting point</small></span><span aria-hidden="true">↗</span></button>
           </div>
-          <p class="aki-human-note">An AI assistant, not Aki himself.<br>For a personal reply, <a href="mailto:aki@onenew.ai">email Aki <span aria-hidden="true">↗</span></a></p>
+          <p class="aki-human-note">I’m Aki’s personal AI agent.<br>To reach Aki directly, <a href="mailto:aki@onenew.ai">email him <span aria-hidden="true">↗</span></a></p>
         </section>
         <div id="aki-messages" class="aki-messages" role="log" aria-label="Conversation" aria-live="off"></div>
+        <details id="aki-inquiry" hidden>
+          <summary>Send Aki an inquiry</summary>
+          <form id="aki-inquiry-form">
+            <label for="aki-inquiry-topic">Topic</label>
+            <select id="aki-inquiry-topic">
+              <option value="project">A project</option>
+              <option value="speaking">Speaking</option>
+              <option value="research">Research</option>
+              <option value="other">Something else</option>
+            </select>
+            <label for="aki-inquiry-email">Reply email</label>
+            <input id="aki-inquiry-email" type="email" autocomplete="email" maxlength="254" required>
+            <label for="aki-inquiry-message">Your message</label>
+            <textarea id="aki-inquiry-message" maxlength="2000" required></textarea>
+            <label><input id="aki-inquiry-consent" type="checkbox" required> Share this message and my email with Aki for follow-up.</label>
+            <p><a href="/privacy/#ask-aki">How Ask Aki handles inquiries</a></p>
+            <button id="aki-inquiry-send" type="submit">Send inquiry</button>
+          </form>
+          <p id="aki-inquiry-result" role="status"></p>
+        </details>
+        <details id="aki-booking" hidden>
+          <summary>Request a meeting with Aki</summary>
+          <form id="aki-booking-form">
+            <label for="aki-booking-slot">Choose a 30-minute time</label>
+            <select id="aki-booking-slot" required></select>
+            <label for="aki-booking-email">Email for your invitation</label>
+            <input id="aki-booking-email" type="email" autocomplete="email" maxlength="254" required>
+            <label><input id="aki-booking-consent" type="checkbox" required> Use my email to handle this request and send a Google Calendar invitation if approved.</label>
+            <p><a href="/privacy/#ask-aki">How Ask Aki handles bookings</a></p>
+            <button id="aki-booking-submit" type="submit">Review request</button>
+          </form>
+          <button id="aki-booking-status" type="button" hidden>Check status</button>
+          <p id="aki-booking-result" role="status"></p>
+        </details>
       </div>
       <div class="aki-notice" id="aki-notice" role="status" hidden></div>
       <form class="aki-compose" id="aki-form">

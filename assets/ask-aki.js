@@ -1,6 +1,7 @@
 // Bump the ?v= on this import AND on both ask-aki tags in index.html whenever these files change,
 // otherwise returning visitors run cached JS against new markup.
-import { sendQuestion, validateConfig, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=7';
+import { sendQuestion, validateConfig, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=9';
+import { setupBooking } from './ask-aki-booking.mjs?v=3';
 
 const panel = document.getElementById('ask-aki');
 const $ = id => document.getElementById(id);
@@ -80,7 +81,10 @@ async function loadConfig() {
     try {
       const response = await fetch(new URL('./ask-aki-config.json', import.meta.url), { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000) });
       if (!response.ok) throw new Error('Unavailable');
-      config = validateConfig(await response.json());
+      const rawConfig = await response.json();
+      config = validateConfig(rawConfig);
+      if (config.enabled && rawConfig.bookingEnabled === true) setupBooking(config);
+      if (config.enabled && rawConfig.inquiryEnabled === true) setupInquiry();
       $('aki-mode').textContent = config.enabled ? 'Public knowledge · Read-only assistant' : 'Preview · Live chat is not connected';
     } catch {
       config = { enabled: false };
@@ -89,6 +93,46 @@ async function loadConfig() {
     } finally { loaded = true; updateControls(); }
   })();
   return configPromise;
+}
+function setupInquiry() {
+  const form = $('aki-inquiry-form');
+  const button = $('aki-inquiry-send');
+  const notice = $('aki-inquiry-result');
+  let previous;
+  let operationId;
+  $('aki-inquiry').hidden = false;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const inquiry = {
+      topic: $('aki-inquiry-topic').value,
+      email: $('aki-inquiry-email').value,
+      message: $('aki-inquiry-message').value,
+      consent: $('aki-inquiry-consent').checked,
+    };
+    const current = JSON.stringify(inquiry);
+    if (previous !== current) operationId = crypto.randomUUID();
+    previous = current;
+    button.disabled = true;
+    notice.textContent = 'Sending inquiry…';
+    try {
+      const response = await fetch(`${config.serverUrl}/api/embed/${config.embedId}/ask-aki-inquiry`, {
+        method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
+        referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(45_000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...inquiry, operationId }),
+      });
+      if (!response.ok || (await response.json()).state !== 'received') throw new Error('Unavailable');
+      form.reset();
+      previous = operationId = undefined;
+      notice.textContent = 'Your inquiry was sent to Aki.';
+      window.dispatchEvent(new Event('ask-aki-inquiry-received'));
+    } catch {
+      notice.textContent = 'We couldn’t confirm delivery. Retry this inquiry or email Aki directly.';
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
 function open(event) {
   opener = event.currentTarget;

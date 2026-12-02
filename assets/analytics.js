@@ -52,6 +52,14 @@
       cookie_expires: 60 * 24 * 60 * 60, cookie_update: false
     });
     gtag('event', 'page_view');
+    for (const [signal, event] of [
+      ['ask-aki-inquiry-received', 'ask_aki_inquiry_received'],
+      ['ask-aki-booking-confirmed', 'ask_aki_booking_confirmed'],
+    ]) {
+      window.addEventListener(signal, () => {
+        if (choice === 'accepted') gtag('event', event);
+      });
+    }
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'no-referrer';
