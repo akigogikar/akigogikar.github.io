@@ -639,6 +639,7 @@ h1 em {
 .demo-stage {
   margin-top: 1.5rem;
   padding: clamp(1.5rem, 3vw, 2.4rem);
+  overflow-x: clip;
   background: rgba(11, 20, 40, 0.82);
   border: 1px solid rgba(174, 184, 255, 0.22);
   border-radius: 1.25rem;
@@ -650,6 +651,12 @@ h1 em {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: start;
+}
+
+.demo-grid > *,
+.demo-lead,
+.demo-output {
+  min-width: 0;
 }
 
 .demo-lead h3 {
@@ -668,6 +675,8 @@ h1 em {
 
 .demo-controls {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 1rem;
   padding: 1.15rem;
   background: rgba(2, 8, 23, 0.55);
@@ -677,6 +686,8 @@ h1 em {
 
 .demo-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 0.4rem;
 }
 
@@ -692,8 +703,12 @@ h1 em {
 
 .demo-field select {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 2.75rem;
   padding: 0.55rem 0.8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
   border-radius: 0.6rem;
   border: 1px solid rgba(174, 184, 255, 0.32);
   background: #081326;
@@ -819,6 +834,8 @@ h1 em {
 
 .demo-code {
   margin: 0;
+  max-width: 100%;
+  min-width: 0;
   padding: 0.9rem 1rem;
   overflow-x: auto;
   border-radius: 0.65rem;
@@ -1045,7 +1062,7 @@ footer a { color: rgba(255, 255, 255, 0.84); }
   .hero-lede { order: 4; }
   .hero-actions { order: 5; }
   .hero-meta { order: 6; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .demo-grid { grid-template-columns: 1fr; }
+  .demo-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 860px) {

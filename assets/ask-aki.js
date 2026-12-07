@@ -1,6 +1,6 @@
 // Bump the ?v= on this import AND on both ask-aki tags in index.html whenever these files change,
 // otherwise returning visitors run cached JS against new markup.
-import { sendQuestion, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=11';
+import { sendQuestion, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=12';
 
 const panel = document.getElementById('ask-aki');
 const $ = id => document.getElementById(id);
@@ -103,7 +103,7 @@ function notice(text, retryQuestion) {
 function renderMessageText(container, rawText) {
   const text = String(rawText ?? '');
   container.replaceChildren();
-  const tokenPattern = /\b(?:https?:\/\/[^\s<>()[\]"'`]+|aki@onenew\.ai)\b/gi;
+  const tokenPattern = /(?:aki@onenew\.ai|\bhttps?:\/\/[^\s<>()[\]"'`]+|(?<![@/])\b(?:www\.)?(?:linkedin\.com\/in\/akigogikar|onenew\.ai|actpass\.org|mendelinfolabs\.com|akigogikar\.com)\/?(?=[.,;:!?\s)]|$))/gi;
   let cursor = 0;
   for (const match of text.matchAll(tokenPattern)) {
     const index = match.index ?? 0;
@@ -111,15 +111,16 @@ function renderMessageText(container, rawText) {
     const full = match[0];
     const trailing = full.match(/[.,;:!?]+$/)?.[0] ?? '';
     const candidate = trailing ? full.slice(0, -trailing.length) : full;
+    const normalizedUrl = /^https?:\/\//i.test(candidate) ? candidate : `https://${candidate}`;
     if (candidate.toLowerCase() === 'aki@onenew.ai') {
       const a = document.createElement('a');
       a.href = 'mailto:aki@onenew.ai?subject=Follow-up%20from%20Ask%20Aki';
       a.textContent = candidate;
       container.append(a);
-    } else if (isAllowedPublicUrl(candidate)) {
+    } else if (isAllowedPublicUrl(normalizedUrl)) {
       const a = document.createElement('a');
-      a.href = candidate;
-      a.textContent = candidate.replace(/^https:\/\//i, '').replace(/\/$/, '');
+      a.href = normalizedUrl;
+      a.textContent = candidate.replace(/^https?:\/\//i, '').replace(/\/$/, '');
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       container.append(a);
