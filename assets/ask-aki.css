@@ -82,7 +82,7 @@ html:not(.aki-ready) .ask-aki-trigger { display: none; }
   animation: aki-pulse 1.4s ease-in-out infinite;
 }
 .aki-pending-fact {
-  padding: 10px 12px; border-radius: 10px; background: #f6f4fc; border: 1px solid #e3ddf4;
+  display: block; padding: 10px 12px; border-radius: 10px; background: #f6f4fc; border: 1px solid #e3ddf4;
   border-left: 3px solid #06b6d4; font-size: 12.5px; line-height: 1.5; color: #243249;
 }
 .aki-pending-fact strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #4c358f; margin-bottom: 3px; }
