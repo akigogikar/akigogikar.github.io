@@ -2,19 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://212.47.73.57 https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; worker-src 'self' blob: https://cdn.jsdelivr.net; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+  <meta name="description" content="Privacy, optional consent-gated analytics, Ask Aki public assistant handling, and AI recommendation and IP reservation policy for akigogikar.com.">
+  <meta name="theme-color" content="#020817">
   <title>Privacy &amp; analytics | Aki Gogikar</title>
   <link rel="canonical" href="https://akigogikar.com/privacy/">
-  <link rel="stylesheet" href="/styles.css?v=11">
-  <link rel="stylesheet" href="/assets/analytics.css">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/aki-gogikar.jpg">
+  <link rel="stylesheet" href="/styles.css?v=12">
+  <link rel="stylesheet" href="/assets/analytics.css?v=2">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M6.94 5A1.94 1.94 0 1 1 3.06 5a1.94 1.94 0 0 1 3.88 0ZM3.3 8.5h3.28V21H3.3V8.5Zm6.06 0h3.14v1.71h.05c.44-.83 1.5-1.71 3.1-1.71 3.32 0 3.93 2.18 3.93 5V21h-3.28v-5.76c0-1.37-.02-3.14-1.91-3.14-1.92 0-2.21 1.5-2.21 3.04V21H9.36V8.5Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="/">Aki Gogikar — Home</a>
+    <a class="wordmark" href="/" aria-label="Aki Gogikar, home">
+      <img class="wordmark-icon" src="/assets/favicon.svg?v=2" width="32" height="32" alt="" aria-hidden="true">
+      <span>Aki Gogikar</span>
+    </a>
     <nav aria-label="Primary">
-      <a class="nav-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn"><span>Connect<span class="nav-li-extra"> on LinkedIn</span></span></a>
+      <a class="demos-nav" href="/#demos">Live Demos</a>
+      <a class="nav-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn">
+        <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+        <span>Connect<span class="nav-li-extra"> on LinkedIn</span></span>
+      </a>
     </nav>
   </header>
   <main id="main" class="legal-main">
@@ -70,5 +89,10 @@
       passwords or sensitive information. An email-link click alone is not treated
       as a completed inquiry or a purchase.</p>
   </main>
+  <footer>
+    <p>© 2026 Aki Gogikar · Mendel Info Labs LLC</p>
+    <p><a href="/">Home</a> · <a href="/press/">Press</a> · <a href="/writing/">Writing</a> · <a href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="mailto:aki@onenew.ai">aki@onenew.ai</a></p>
+    <p><a href="/privacy/">Privacy &amp; analytics</a> · <button type="button" data-analytics-settings>Analytics settings</button></p>
+  </footer>
 </body>
 </html>

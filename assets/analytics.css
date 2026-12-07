@@ -1,18 +1,128 @@
 .analytics-choice {
-  position: fixed; bottom: 1rem; left: 1rem; right: 1rem; z-index: 100;
-  max-width: 42rem; margin: auto; padding: 1.25rem; border: 2px solid #718396;
-  border-radius: .5rem; background: #08131f; color: #fff;
-  box-shadow: 0 .25rem 2rem #0008; max-height: 80vh; overflow: auto;
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: max(1.25rem, env(safe-area-inset-left));
+  right: auto;
+  z-index: 88;
+  width: min(29rem, calc(100vw - 14.5rem));
+  padding: 1.05rem 1.2rem;
+  border: 1px solid rgba(174, 184, 255, 0.28);
+  border-radius: 0.95rem;
+  background: rgba(8, 19, 38, 0.95);
+  color: #f8fafc;
+  box-shadow: 0 18px 48px rgba(2, 8, 23, 0.52);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  max-height: 75dvh;
+  overflow: auto;
 }
 .analytics-choice[hidden] { display: none; }
-.analytics-choice h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
-.analytics-choice p { font-size: 1rem; color: #fff; }
-.analytics-choice a { color: #b5ddff; text-decoration: underline; }
-.analytics-choice button, [data-analytics-settings] {
-  font: inherit; cursor: pointer; color: #08131f; background: #fff;
-  border: 2px solid #718396; border-radius: .25rem; padding: .65rem 1rem;
+.analytics-choice h2 {
+  font-size: 0.98rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.35rem;
 }
-.analytics-choice button { margin: .25rem; }
-.analytics-choice button:focus-visible, [data-analytics-settings]:focus-visible {
-  outline: 3px solid #ffca66; outline-offset: 3px;
+.analytics-choice p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(248, 250, 252, 0.84);
+  margin: 0 0 0.7rem;
+}
+.analytics-choice p:last-child { margin-bottom: 0; }
+.analytics-choice a { color: #93c5fd; text-decoration: underline; text-underline-offset: 2px; }
+.analytics-choice button,
+[data-analytics-settings] {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.analytics-choice button {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.95rem;
+  margin: 0 0.45rem 0 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.analytics-choice button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+.analytics-choice button[data-choice="accepted"] {
+  color: #081326;
+  background: #f8fafc;
+  border-color: #f8fafc;
+}
+.analytics-choice button[data-choice="accepted"]:hover {
+  background: #e2e8f0;
+}
+.legal-main [data-analytics-settings] {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172b;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 43, 0.24);
+  border-radius: 999px;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.05rem;
+  box-shadow: 0 6px 18px rgba(15, 23, 43, 0.06);
+}
+.legal-main [data-analytics-settings]:hover {
+  border-color: rgba(15, 23, 43, 0.45);
+  background: #f8fafc;
+}
+footer:not(.colophon) [data-analytics-settings] {
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+footer:not(.colophon) [data-analytics-settings]:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+.colophon [data-analytics-settings] {
+  color: var(--link, #154e48);
+  background: transparent;
+  border: 1px solid var(--rule, #cbc7b9);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-size: 0.82rem;
+}
+.colophon [data-analytics-settings]:hover {
+  border-color: var(--link, #154e48);
+}
+.analytics-choice button:focus-visible,
+[data-analytics-settings]:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 3px;
+}
+.legal-main [data-analytics-settings]:focus-visible {
+  outline-color: #4f46e5;
+}
+.colophon [data-analytics-settings]:focus-visible {
+  outline-color: #996222;
+}
+@media (max-width: 760px) {
+  .analytics-choice {
+    left: max(0.85rem, env(safe-area-inset-left));
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: calc(4.35rem + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 0.95rem 1rem;
+  }
+  .analytics-choice button {
+    min-height: 2.5rem;
+    padding: 0.5rem 0.95rem;
+  }
 }
