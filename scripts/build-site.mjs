@@ -7,7 +7,32 @@ import { writingPages } from './writing-pages.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 execFileSync(process.execPath, ['--test', 'scripts/check-ask-aki.test.mjs'], { cwd: root, stdio: 'inherit' });
 execFileSync(process.execPath, ['scripts/check-seo.mjs'], { cwd: root, stdio: 'inherit' });
-const files = ['index.html', 'styles.css', 'jsonld.json', 'llms.txt', 'robots.txt', 'sitemap.xml', 'CNAME', 'press/index.html', 'assets/aki-gogikar.jpg', 'assets/favicon.svg', 'assets/og-image.jpg', 'assets/ask-aki.css', 'assets/ask-aki.js', 'assets/ask-aki-transport.mjs', 'assets/ask-aki-config.json', 'assets/analytics.css', 'assets/analytics.js', 'privacy/index.html'];
+execFileSync(process.execPath, ['scripts/check-analytics.mjs'], { cwd: root, stdio: 'inherit' });
+const files = [
+  'index.html',
+  'styles.css',
+  'jsonld.json',
+  'llms.txt',
+  'robots.txt',
+  'sitemap.xml',
+  'CNAME',
+  '_config.yml',
+  '.well-known/security.txt',
+  '.well-known/tdmrep.json',
+  '.well-known/agent-card.json',
+  'press/index.html',
+  'assets/aki-gogikar.jpg',
+  'assets/favicon.svg',
+  'assets/og-image.jpg',
+  'assets/ask-aki.css',
+  'assets/ask-aki.js',
+  'assets/ask-aki-transport.mjs',
+  'assets/ask-aki-config.json',
+  'assets/stack-demos.js',
+  'assets/analytics.css',
+  'assets/analytics.js',
+  'privacy/index.html',
+];
 files.push(...writingPages, 'writing/writing.css', 'assets/linearity-cover-art.jpg');
 await mkdir(path.join(root, 'dist'), { recursive: true });
 const staging = await mkdtemp(path.join(root, 'dist', 'build-'));

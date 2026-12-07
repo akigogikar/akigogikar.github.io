@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://212.47.73.57 https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; worker-src 'self' blob: https://cdn.jsdelivr.net; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+    <meta name="robots" content="index, follow, noai, noimageai">
     <title>A library that is still arriving | Aki Gogikar</title>
     <meta name="description" content="The newest shelf in a catalogue can look empty for a simple reason. The books and the records describing them arrive at different times.">
     <meta name="author" content="Akhilesh Gogikar">
@@ -16,6 +18,8 @@
     <meta property="og:image" content="https://akigogikar.com/assets/linearity-cover-art.jpg">
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../writing.css">
+    <link rel="stylesheet" href="/assets/analytics.css">
+    <script defer src="/assets/analytics.js"></script>
   </head>
   <body class="journal">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -46,6 +50,6 @@
       </article>
       <a class="continue" href="../somewhere-to-put-an-idea/index.html">Next essay · Somewhere to put a good idea <span aria-hidden="true">→</span></a>
     </main>
-    <footer class="colophon"><a href="../../index.html">Aki Gogikar</a><a href="../../privacy/index.html">Privacy</a></footer>
+    <footer class="colophon"><a href="../../index.html">Aki Gogikar</a><a href="../../privacy/index.html">Privacy</a><a href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">LinkedIn</a><button type="button" data-analytics-settings>Analytics settings</button></footer>
   </body>
 </html>

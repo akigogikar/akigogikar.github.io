@@ -17,8 +17,9 @@ Deploy at https://akigogikar.com — serve this file at https://akigogikar.com/l
 
 ## What he builds
 
-- [OneNew](https://onenew.ai): the single customer-facing offer for private AI built around each organization; its service model is designed to discover the requirement, design the controlled solution, connect approved data, provision a managed private-AI Workspace on customer-controlled infrastructure, and operate it with the customer, with a broader direction spanning Workspace, API, Desktop, organizational memory, private model access, and approved custom tools
-- [ActPass](https://actpass.org): a separate, vendor-neutral governance product that evaluates consequential agent actions as allow, deny, or needs approval before execution
+- [OneNew](https://onenew.ai): the single customer-facing offer for private AI built around each organization, spanning managed Workspace, programmatic API, and tenant-isolated OneNew DB retrieval on customer-controlled infrastructure
+- [ActPass](https://actpass.org): a separate, vendor-neutral governance platform that evaluates consequential agent actions as allow, deny, or needs approval before execution, sealed into a hash-chained Action Passport ledger
+- [Triune Stack](https://akigogikar.com/#demos): 1.58-bit ternary model creation (TernaryForge), cryptographic base-bound adapter signing (TraceVault), and native C++ CPU inference (TurboServe) — running sparse Maple 20B-A1B on standard CPUs without expensive GPU clusters
 
 ## Writing
 
@@ -47,4 +48,5 @@ Deploy at https://akigogikar.com — serve this file at https://akigogikar.com/l
 
 ## Contact
 
+- [LinkedIn](https://www.linkedin.com/in/akigogikar): direct professional connection
 - [Email](mailto:aki@onenew.ai): pilots, press, podcasts, collaboration

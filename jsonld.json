@@ -18,7 +18,7 @@
       "name": "Aki Gogikar | Private AI Built Around Organizations",
       "isPartOf": { "@id": "https://akigogikar.com/#website" },
       "mainEntity": { "@id": "https://akigogikar.com/#person" },
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-06",
       "inLanguage": "en-US"
     },
     {
@@ -44,6 +44,7 @@
         "AI agent infrastructure",
         "Organizational memory",
         "Private model serving",
+        "1.58-bit ternary inference",
         "Machine learning optimization",
         "Dynamical systems"
       ],
@@ -58,6 +59,26 @@
         "https://arxiv.org/abs/2607.14516",
         "https://www.youtube.com/@Cerebral-Insights"
       ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://akigogikar.com/#onenew",
+      "name": "OneNew",
+      "url": "https://onenew.ai",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux, Web, Sovereign Cloud VPC, On-Premises",
+      "creator": { "@id": "https://akigogikar.com/#person" },
+      "description": "Sovereign enterprise private AI platform combining OneNew Workspace, OneNew API, and tenant-isolated OneNew DB retrieval on customer-controlled infrastructure."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://akigogikar.com/#actpass",
+      "name": "ActPass",
+      "url": "https://actpass.org",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Cloud, On-Premises, Cross-Vendor Agent SDK",
+      "creator": { "@id": "https://akigogikar.com/#person" },
+      "description": "Vendor-neutral runtime governance engine for autonomous AI agents that enforces deterministic allow, deny, and needs-approval decisions sealed in a hash-chained Action Passport ledger."
     },
     {
       "@type": "ScholarlyArticle",

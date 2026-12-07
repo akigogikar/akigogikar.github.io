@@ -6,6 +6,7 @@
   let started = false;
   let choice = null;
   let returnFocus = null;
+  let gtagRef = null;
   window['ga-disable-' + ID] = true;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
@@ -30,18 +31,29 @@
     window['ga-disable-' + ID] = false;
     window.dataLayer = window.dataLayer || [];
     const gtag = function () { window.dataLayer.push(arguments); };
+    gtagRef = gtag;
     gtag('consent', 'default', {
       analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
     gtag('js', new Date());
-    // ponytail: only known static pages; extend this allowlist with new pages.
+    // Explicit allowlist of public routes so arbitrary query/path PII can never leak.
     const pages = {
       '/': 'Aki Gogikar', '/index.html': 'Aki Gogikar',
       '/press/': 'Press and speaking', '/press/index.html': 'Press and speaking',
-      '/privacy/': 'Privacy', '/privacy/index.html': 'Privacy'
+      '/privacy/': 'Privacy', '/privacy/index.html': 'Privacy',
+      '/writing/': 'The 2026 notebook', '/writing/index.html': 'The 2026 notebook',
+      '/writing/three-chairs/': 'The price of three chairs',
+      '/writing/forecast-without-the-date/': 'A forecast with the date rubbed out',
+      '/writing/the-idle-dial/': 'The dial that did nothing',
+      '/writing/a-library-still-arriving/': 'A library that is still arriving',
+      '/writing/somewhere-to-put-an-idea/': 'Somewhere to put an idea',
+      '/writing/permission-to-ask-again/': 'Permission to ask again',
+      '/writing/one-paragraph/': 'The one paragraph worth keeping'
     };
-    const page = Object.hasOwn(pages, location.pathname) ? location.pathname : '/';
+    const normalized = location.pathname.replace(/\/index\.html$/, '/') || '/';
+    const page = Object.hasOwn(pages, location.pathname) ? location.pathname
+      : (Object.hasOwn(pages, normalized) ? normalized : '/');
     let referrer = '';
     try { referrer = new URL(document.referrer).origin + '/'; } catch { /* No referrer. */ }
     gtag('config', ID, {
@@ -58,6 +70,23 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(script);
   }
+
+  // Privacy-safe, consented human intent events (never captures form/chat text or PII).
+  document.addEventListener?.('click', event => {
+    if (!started || choice !== 'accepted' || !gtagRef) return;
+    const el = event.target?.closest?.('a, button');
+    if (!el) return;
+    const href = el.getAttribute?.('href') || '';
+    if (href.includes('linkedin.com/in/akigogikar')) {
+      gtagRef('event', 'linkedin_connect_click');
+    } else if (href.startsWith('mailto:aki@onenew.ai')) {
+      gtagRef('event', 'pilot_inquiry_click');
+    } else if (el.hasAttribute?.('data-open-ask-aki') || el.hasAttribute?.('data-ask-aki-prompt')) {
+      gtagRef('event', 'ask_aki_open');
+    } else if (el.getAttribute?.('role') === 'tab' && el.id) {
+      gtagRef('event', 'stack_demo_tab', { demo_tab: el.id });
+    }
+  }, { passive: true });
 
   const panel = document.createElement('section');
   panel.className = 'analytics-choice';
@@ -80,6 +109,7 @@
       if (choice === 'accepted') start();
       else {
         window['ga-disable-' + ID] = true;
+        gtagRef = null;
         clearAnalyticsCookies();
         // Unload third-party code rather than trusting it to stop every timer.
         if (started) { location.reload(); return; }

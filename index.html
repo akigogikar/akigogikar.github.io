@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://212.47.73.57 https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; worker-src 'self' blob: https://cdn.jsdelivr.net; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
     <!-- Keep public claims verifiable. Do not add customer counts, revenue,
       awards, benchmark numbers, or certifications without owner-approved
       evidence. -->
     <meta
       name="description"
-      content="Aki Gogikar builds private AI around organizations through OneNew and ActPass, spanning workspaces, governance, memory, and efficient inference."
+      content="Aki Gogikar builds sovereign private AI through OneNew, ActPass, OneNew DB, and 1.58-bit Triune CPU inference — explore live interactive demos."
     >
     <meta name="author" content="Akhilesh (Aki) Gogikar">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,6 +17,7 @@
     <link rel="canonical" href="https://akigogikar.com/">
     <link rel="icon" href="./assets/favicon.svg?v=2" type="image/svg+xml">
     <link rel="alternate" href="./llms.txt" type="text/plain" title="LLM-readable profile">
+    <link rel="alternate" href="./.well-known/agent-card.json" type="application/json" title="AI Agent Recommendation Profile">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://akigogikar.com/">
     <meta property="og:site_name" content="Aki Gogikar">
@@ -23,7 +25,7 @@
     <meta property="og:title" content="Aki Gogikar | Private AI Built Around Organizations">
     <meta
       property="og:description"
-      content="Private AI built around each organization — from controlled workspaces and approved data to independent agent governance."
+      content="Sovereign private AI built around organizations — OneNew, ActPass agent governance, OneNew DB, and 1.58-bit Triune CPU inference."
     >
     <meta property="og:image" content="https://akigogikar.com/assets/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -33,14 +35,15 @@
     <meta name="twitter:title" content="Aki Gogikar | Private AI Built Around Organizations">
     <meta
       name="twitter:description"
-      content="Private AI built around organizations — OneNew, ActPass, research and writing."
+      content="Private AI built around organizations — OneNew, ActPass, Triune 1.58-bit CPU inference, interactive demos and writing."
     >
     <meta name="twitter:image" content="https://akigogikar.com/assets/og-image.jpg">
     <meta name="twitter:image:alt" content="Aki Gogikar — private AI, controlled deployment and agent governance">
     <title>Aki Gogikar | Private AI Built Around Organizations</title>
-    <link rel="stylesheet" href="styles.css?v=6">
-    <link rel="stylesheet" href="assets/ask-aki.css?v=7">
-    <script type="module" src="assets/ask-aki.js?v=7"></script>
+    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="assets/ask-aki.css?v=9">
+    <script type="module" src="assets/ask-aki.js?v=9"></script>
+    <script type="module" src="assets/stack-demos.js?v=9"></script>
     <!-- Keep this block byte-identical to jsonld.json (minus _-prefixed keys). -->
     <script type="application/ld+json">
       {
@@ -62,7 +65,7 @@
             "name": "Aki Gogikar | Private AI Built Around Organizations",
             "isPartOf": { "@id": "https://akigogikar.com/#website" },
             "mainEntity": { "@id": "https://akigogikar.com/#person" },
-            "dateModified": "2026-12-02",
+            "dateModified": "2026-12-06",
             "inLanguage": "en-US"
           },
           {
@@ -88,6 +91,7 @@
               "AI agent infrastructure",
               "Organizational memory",
               "Private model serving",
+              "1.58-bit ternary inference",
               "Machine learning optimization",
               "Dynamical systems"
             ],
@@ -102,6 +106,26 @@
               "https://arxiv.org/abs/2607.14516",
               "https://www.youtube.com/@Cerebral-Insights"
             ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://akigogikar.com/#onenew",
+            "name": "OneNew",
+            "url": "https://onenew.ai",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Linux, Web, Sovereign Cloud VPC, On-Premises",
+            "creator": { "@id": "https://akigogikar.com/#person" },
+            "description": "Sovereign enterprise private AI platform combining OneNew Workspace, OneNew API, and tenant-isolated OneNew DB retrieval on customer-controlled infrastructure."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://akigogikar.com/#actpass",
+            "name": "ActPass",
+            "url": "https://actpass.org",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Cloud, On-Premises, Cross-Vendor Agent SDK",
+            "creator": { "@id": "https://akigogikar.com/#person" },
+            "description": "Vendor-neutral runtime governance engine for autonomous AI agents that enforces deterministic allow, deny, and needs-approval decisions sealed in a hash-chained Action Passport ledger."
           },
           {
             "@type": "ScholarlyArticle",
@@ -119,6 +143,14 @@
     <script defer src="/assets/analytics.js"></script>
   </head>
   <body>
+    <svg class="svg-sprite" width="0" height="0" aria-hidden="true">
+      <defs>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M6.94 5A1.94 1.94 0 1 1 3.06 5a1.94 1.94 0 0 1 3.88 0ZM3.3 8.5h3.28V21H3.3V8.5Zm6.06 0h3.14v1.71h.05c.44-.83 1.5-1.71 3.1-1.71 3.32 0 3.93 2.18 3.93 5V21h-3.28v-5.76c0-1.37-.02-3.14-1.91-3.14-1.92 0-2.21 1.5-2.21 3.04V21H9.36V8.5Z"/>
+        </symbol>
+      </defs>
+    </svg>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -128,29 +160,41 @@
       </a>
       <nav aria-label="Primary">
         <a href="#work">Work</a>
+        <a class="demos-nav" href="#demos">Live Demos</a>
         <a class="writing-nav" href="writing/index.html">Writing</a>
         <a href="#about">About</a>
         <a class="nav-cta" href="press/index.html">Press</a>
+        <a class="nav-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+          <span>Connect<span class="nav-li-extra"> on LinkedIn</span></span>
+        </a>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero" id="top">
-        <figure class="hero-portrait" aria-hidden="false">
+        <figure class="hero-portrait">
           <img src="./assets/aki-gogikar.jpg" alt="Portrait of Aki Gogikar" width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async">
         </figure>
-        <p class="eyebrow">private AI · controlled deployment · agent governance</p>
+        <p class="eyebrow">sovereign private AI · agent governance · 1.58-bit CPU inference</p>
         <h1>Private AI, built<br><em>around your organization.</em></h1>
         <p class="hero-lede">
           I'm Aki Gogikar, founder and EVP of Mendel Info Labs and builder of
-          OneNew and ActPass. I design controlled AI systems for privacy-aware
-          organizations — connecting approved data, private workspaces,
-          appropriate tools and models, and human oversight.
+          OneNew, ActPass, and the Triune inference stack. I engineer sovereign
+          AI systems where your organization owns the infrastructure, the
+          organizational memory, the cryptographic evidence, and the final
+          human decision.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore my work</a>
-          <a class="button button-secondary" href="mailto:aki@onenew.ai?subject=Speaking%20or%20collaboration%20inquiry">Invite me to speak</a>
-          <button class="button button-secondary ask-aki-trigger" type="button" data-open-ask-aki aria-haspopup="dialog" aria-controls="ask-aki">Ask Aki <span aria-hidden="true">↗</span></button>
+          <button class="button button-primary ask-aki-trigger" type="button" data-open-ask-aki aria-haspopup="dialog" aria-controls="ask-aki">
+            Ask Aki Live <span aria-hidden="true">↗</span>
+          </button>
+          <a class="button button-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+            <span>Connect on LinkedIn</span>
+          </a>
+          <a class="button button-secondary" href="#demos">Interactive Demos</a>
+          <a class="button button-secondary" href="mailto:aki@onenew.ai?subject=Enterprise%20AI%20Pilot%20or%20Briefing%20Inquiry">Request a Briefing</a>
         </div>
         <dl class="hero-meta">
           <div>
@@ -158,12 +202,16 @@
             <dd>Founder &amp; EVP, <a href="https://www.mendelinfolabs.com">Mendel Info Labs</a></dd>
           </div>
           <div>
-            <dt>Products</dt>
-            <dd><a href="https://onenew.ai">OneNew</a> · <a href="https://actpass.org">ActPass</a></dd>
+            <dt>Enterprise Platforms</dt>
+            <dd><a href="https://onenew.ai">OneNew</a> · OneNew DB · <a href="https://actpass.org">ActPass</a></dd>
           </div>
           <div>
-            <dt>Research</dt>
-            <dd><a href="https://arxiv.org/abs/2607.14516">Machine learning systems</a></dd>
+            <dt>CPU Inference Stack</dt>
+            <dd><a href="#demos">Triune · TurboServe · TraceVault · TernaryForge</a></dd>
+          </div>
+          <div>
+            <dt>Direct</dt>
+            <dd><a href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="mailto:aki@onenew.ai">aki@onenew.ai</a></dd>
           </div>
         </dl>
       </section>
@@ -172,59 +220,336 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">What I build</p>
-            <h2>Controlled outcomes, not component catalogs.</h2>
+            <h2>Controlled outcomes, not generic wrappers.</h2>
           </div>
           <p>
-            Privacy-aware organizations need more than a public-model
-            subscription. They need a private environment designed around
-            approved data, workflows, policies, and people — delivered as one
-            coherent customer experience.
+            Serious organizations cannot surrender institutional data to public
+            chat subscriptions or let autonomous agents act on "trust me." Every
+            layer we ship puts ownership, deterministic boundaries, and
+            inspectable proof first.
           </p>
         </div>
 
-        <div class="grid">
+        <div class="grid grid-four">
           <article class="card">
-            <p class="chip">Private AI services · onenew.ai</p>
-            <h3>OneNew</h3>
+            <p class="chip">Private AI Suite · onenew.ai</p>
+            <h3>OneNew &amp; OneNew DB</h3>
             <p>
-              OneNew is the single customer-facing offer for private AI built
-              around each organization. Its service model is designed to
-              discover the requirement, design the controlled solution, connect
-              approved data, provision a managed private-AI Workspace on
-              customer-controlled infrastructure, and operate it with the
-              customer. Its broader direction spans Workspace, API, Desktop,
-              organizational memory, private model access, and approved custom tools.
+              The single customer-facing platform for sovereign AI built around
+              your organization — combining managed Workspace, programmatic API,
+              and tenant-isolated OneNew DB retrieval deployed on infrastructure
+              you control.
             </p>
-            <a class="text-link" href="https://onenew.ai">
-              Visit OneNew <span aria-hidden="true">↗</span>
-            </a>
+            <div class="card-links">
+              <a class="text-link" href="https://onenew.ai">Visit OneNew <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#demos">Explore OneNew DB <span aria-hidden="true">↓</span></a>
+            </div>
           </article>
 
           <article class="card">
-            <p class="chip">Independent governance · actpass.org</p>
+            <p class="chip">Agent Governance · actpass.org</p>
             <h3>ActPass</h3>
             <p>
-              ActPass is a separate, vendor-neutral governance product for AI
-              agents. It evaluates consequential actions as allow, deny, or
-              needs approval before execution.
+              Vendor-neutral runtime governance sitting between AI agents and
+              their tools. Every consequential action receives a deterministic
+              allow, deny, or needs-approval verdict sealed into a tamper-evident
+              Action Passport ledger.
             </p>
-            <a class="text-link" href="https://actpass.org">
-              Visit ActPass <span aria-hidden="true">↗</span>
-            </a>
+            <div class="card-links">
+              <a class="text-link" href="https://actpass.org">Visit ActPass <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#demos">Simulate policy <span aria-hidden="true">↓</span></a>
+            </div>
           </article>
 
           <article class="card">
-            <p class="chip">Company · mendelinfolabs.com</p>
+            <p class="chip">1.58-Bit CPU Stack · Triune</p>
+            <h3>TernaryForge, TraceVault &amp; TurboServe</h3>
+            <p>
+              End-to-end ternary model creation, cryptographic base-bound
+              adapter signing, and pure C++ CPU inference — running sparse
+              Maple 20B-A1B live on standard CPUs without expensive GPU clusters.
+            </p>
+            <div class="card-links">
+              <a class="text-link" href="#demos">Inspect CPU lab <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="chip">Studio · mendelinfolabs.com</p>
             <h3>Mendel Info Labs</h3>
             <p>
-              Mendel Info Labs builds and operates trust-first AI products,
-              including OneNew and ActPass. I'm its founder, and I lead product
-              and engineering across both.
+              Research-driven AI venture studio where shipping enterprise
+              products fund long-horizon inference, optimization, and
+              life-sciences discovery research — compounding back into the platform.
             </p>
-            <a class="text-link" href="https://www.mendelinfolabs.com">
-              Visit Mendel Info Labs <span aria-hidden="true">↗</span>
-            </a>
+            <div class="card-links">
+              <a class="text-link" href="https://www.mendelinfolabs.com">Visit Mendel <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
+        </div>
+      </section>
+
+      <section class="section section-dark stack-workbench" id="demos">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Interactive Architecture Demonstrations</p>
+            <h2>Test the stack before you deploy it.</h2>
+          </div>
+          <p>
+            Explore how each subsystem enforces sovereignty, cost efficiency, and
+            cryptographic proof — then click any prompt to query our live
+            CPU-native Maple 20B-A1B + OneNew DB deployment through Ask Aki.
+          </p>
+        </div>
+
+        <div class="workbench-shell" data-stack-tabs>
+          <div class="workbench-tabs" role="tablist" aria-label="Mendel and Triune product demonstrations">
+            <button type="button" role="tab" id="tab-actpass" data-panel="panel-actpass" aria-selected="true" tabindex="0">
+              <span class="tab-kicker">Governance</span> ActPass Gate
+            </button>
+            <button type="button" role="tab" id="tab-turboserve" data-panel="panel-turboserve" aria-selected="false" tabindex="-1">
+              <span class="tab-kicker">CPU Runtime</span> TurboServe &amp; Maple
+            </button>
+            <button type="button" role="tab" id="tab-ternaryforge" data-panel="panel-ternaryforge" aria-selected="false" tabindex="-1">
+              <span class="tab-kicker">1.58-Bit QAT</span> TernaryForge
+            </button>
+            <button type="button" role="tab" id="tab-tracevault" data-panel="panel-tracevault" aria-selected="false" tabindex="-1">
+              <span class="tab-kicker">Signed Adapters</span> TraceVault
+            </button>
+            <button type="button" role="tab" id="tab-onenewdb" data-panel="panel-onenewdb" aria-selected="false" tabindex="-1">
+              <span class="tab-kicker">Sovereign RAG</span> OneNew DB
+            </button>
+          </div>
+
+          <div class="workbench-panels">
+            <!-- Panel 1: ActPass -->
+            <div id="panel-actpass" role="tabpanel" aria-labelledby="tab-actpass">
+              <div class="demo-stage">
+                <div class="demo-grid">
+                  <div class="demo-lead">
+                    <p class="chip">ActPass · Deterministic Permission Boundary</p>
+                    <h3>Stop risky agent actions outside the model.</h3>
+                    <p>
+                      System prompts cannot stop prompt injection. ActPass intercepts tool calls outside the LLM, checks capability scope and blast-radius limits, and issues a signed Action Passport before execution.
+                    </p>
+                    <div class="demo-controls">
+                      <div class="demo-field">
+                        <label for="ap-action">Proposed agent tool call</label>
+                        <select id="ap-action">
+                          <option value="refund">billing.refund.issue — Customer refund</option>
+                          <option value="export">crm.contacts.export_csv — Bulk PII export</option>
+                          <option value="deploy">infra.release.promote — Environment rollout</option>
+                          <option value="email">comms.email.send_external — Executive email</option>
+                        </select>
+                      </div>
+                      <div class="demo-field">
+                        <label for="ap-slider"><span id="ap-slider-label">Refund amount (USD)</span> <strong id="ap-slider-value">$180</strong></label>
+                        <input id="ap-slider" type="range" min="10" max="1000" step="10" value="180">
+                      </div>
+                      <label class="demo-toggle" for="ap-approved">
+                        <input id="ap-approved" type="checkbox">
+                        <span>Attach human reviewer Ed25519 countersignature</span>
+                      </label>
+                    </div>
+                    <div class="demo-contrast" id="ap-policy-summary">
+                      Auto-allows routine micro-refunds, pauses mid-tier refunds for human sign-off, and hard-blocks high-value payouts.
+                    </div>
+                    <div class="demo-actions">
+                      <button type="button" class="button button-primary ask-aki-trigger" data-ask-aki-prompt="How does ActPass govern autonomous AI agents and seal Action Passports before tools execute?">Ask Aki about ActPass <span aria-hidden="true">↗</span></button>
+                      <a class="button button-secondary" href="https://actpass.org" target="_blank" rel="noopener noreferrer">Open actpass.org <span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                  <div class="demo-output" aria-live="polite">
+                    <div class="demo-output-head">
+                      <span class="demo-output-title">ActPass Runtime Verdict</span>
+                      <span class="verdict-badge" id="ap-verdict-badge" data-tone="review">NEEDS APPROVAL</span>
+                    </div>
+                    <p class="demo-reason" id="ap-verdict-reason"></p>
+                    <pre class="demo-code"><code id="ap-passport"></code></pre>
+                  </div>
+                </div>
+                <p class="demo-footnote">Interactive client-side policy simulator illustrating ActPass runtime contracts.</p>
+              </div>
+            </div>
+
+            <!-- Panel 2: TurboServe & Maple 20B-A1B -->
+            <div id="panel-turboserve" role="tabpanel" aria-labelledby="tab-turboserve" hidden="until-found">
+              <div class="demo-stage">
+                <div class="demo-grid">
+                  <div class="demo-lead">
+                    <p class="chip">TurboServe · Pure C++ Ternary CPU Runtime</p>
+                    <h3>Run 20B-class intelligence on standard CPUs — zero GPUs.</h3>
+                    <p>
+                      Private AI stalls when every deployment demands scarce GPUs. TurboServe executes packed ternary ({-1, 0, +1}) and hybrid <code>.triune</code> packs like <strong>Maple 20B-A1B</strong> (~1B active MoE parameters per token) directly on sovereign CPUs.
+                    </p>
+                    <div class="demo-controls">
+                      <span class="demo-label">Select enterprise deployment scenario</span>
+                      <div class="demo-pills" role="group" aria-label="Deployment profile">
+                        <button type="button" class="demo-pill" data-ts-profile="single" aria-pressed="true">Departmental Workspace</button>
+                        <button type="button" class="demo-pill" data-ts-profile="airgap" aria-pressed="false">Air-Gapped Sovereign VPC</button>
+                        <button type="button" class="demo-pill" data-ts-profile="fleet" aria-pressed="false">10-Unit Isolated Fleet</button>
+                      </div>
+                    </div>
+                    <div class="demo-contrast" id="ts-takeaway"></div>
+                    <div class="demo-actions">
+                      <button type="button" class="button button-primary ask-aki-trigger" data-ask-aki-prompt="Explain Triune, Maple 20B-A1B, and how 1.58-bit CPU inference on TurboServe cuts enterprise GPU costs.">Test Maple 20B-A1B Live <span aria-hidden="true">↗</span></button>
+                      <a class="button button-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">
+                        <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+                        <span>Discuss CPU Sizing</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="demo-output">
+                    <div class="demo-output-head">
+                      <span class="demo-output-title" id="ts-profile-title">Departmental Private Workspace</span>
+                      <span class="verdict-badge" data-tone="allow">LIVE BEHIND ASK AKI</span>
+                    </div>
+                    <div class="metric-bars">
+                      <div class="metric-row">
+                        <div class="metric-row-top"><span>Conventional FP16 Dense (20B)</span><span id="ts-fp16-mem">40+ GB GPU VRAM</span></div>
+                        <div class="metric-track"><div class="metric-fill" id="ts-fp16-bar" data-fill="100"></div></div>
+                        <p class="metric-sub" id="ts-fp16-infra"></p>
+                      </div>
+                      <div class="metric-row">
+                        <div class="metric-row-top"><span>Standard 4-Bit Quantized GPU</span><span id="ts-int4-mem">~12 GB GPU VRAM</span></div>
+                        <div class="metric-track"><div class="metric-fill" id="ts-int4-bar" data-fill="34"></div></div>
+                        <p class="metric-sub" id="ts-int4-infra"></p>
+                      </div>
+                      <div class="metric-row highlight">
+                        <div class="metric-row-top"><span>Maple 20B-A1B on TurboServe (.triune CPU)</span><span id="ts-triune-mem">~4.8–6.5 GB RAM</span></div>
+                        <div class="metric-track"><div class="metric-fill" id="ts-triune-bar" data-fill="15"></div></div>
+                        <p class="metric-sub" id="ts-triune-infra"></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="demo-footnote">Illustrative architectural comparison; exact memory and throughput depend on context window and host CPU topology.</p>
+              </div>
+            </div>
+
+            <!-- Panel 3: TernaryForge -->
+            <div id="panel-ternaryforge" role="tabpanel" aria-labelledby="tab-ternaryforge" hidden="until-found">
+              <div class="demo-stage">
+                <div class="demo-grid">
+                  <div class="demo-lead">
+                    <p class="chip">TernaryForge · 1.58-Bit Training &amp; Adapter Factory</p>
+                    <h3>Why naive quantization breaks — and how TernaryForge preserves accuracy.</h3>
+                    <p>
+                      Blunt post-training compression collapses tool calling and instruction fidelity. TernaryForge governs conversion, QAT/distillation, and separated knowledge (HR-TAC) vs. skill (TQ-LoRA) adapters with paired baseline evidence.
+                    </p>
+                    <div class="demo-controls">
+                      <span class="demo-label">Inspect pipeline stage</span>
+                      <div class="demo-pills" role="group" aria-label="TernaryForge pipeline stage">
+                        <button type="button" class="demo-pill" data-tf-stage="contract" aria-pressed="true">01 · Precision Contract</button>
+                        <button type="button" class="demo-pill" data-tf-stage="qat" aria-pressed="false">02 · Ternary QAT</button>
+                        <button type="button" class="demo-pill" data-tf-stage="adapters" aria-pressed="false">03 · TQ-LoRA &amp; HR-TAC</button>
+                        <button type="button" class="demo-pill" data-tf-stage="export" aria-pressed="false">04 · .triune Pack</button>
+                      </div>
+                    </div>
+                    <div class="demo-actions">
+                      <button type="button" class="button button-primary ask-aki-trigger" data-ask-aki-prompt="How does TernaryForge build 1.58-bit ternary models and TQ-LoRA adapters without losing capability?">Ask Aki about TernaryForge <span aria-hidden="true">↗</span></button>
+                    </div>
+                  </div>
+                  <div class="demo-output">
+                    <div class="demo-output-head">
+                      <span class="demo-output-title" id="tf-step">Stage 01 · Precision Contract</span>
+                      <span class="verdict-badge" data-tone="allow">CONTRACT ENFORCED</span>
+                    </div>
+                    <p class="demo-reason"><strong id="tf-headline"></strong></p>
+                    <dl class="demo-kv">
+                      <div><dt>Gate Verification</dt><dd id="tf-verified"></dd></div>
+                      <div><dt>Produced Artifact</dt><dd><code id="tf-artifact"></code></dd></div>
+                      <div><dt>Why It Beats Ad-Hoc Quantization</dt><dd id="tf-superiority"></dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <p class="demo-footnote">Reflects the Triune ownership contract across <code>ternary-forge</code> and <code>turbo-serve</code>.</p>
+              </div>
+            </div>
+
+            <!-- Panel 4: TraceVault -->
+            <div id="panel-tracevault" role="tabpanel" aria-labelledby="tab-tracevault" hidden="until-found">
+              <div class="demo-stage">
+                <div class="demo-grid">
+                  <div class="demo-lead">
+                    <p class="chip">TraceVault · Model-Bound Adapter Evidence &amp; Signing</p>
+                    <h3>Cryptographic proof before any adapter touches live weights.</h3>
+                    <p>
+                      Keep the validated base model frozen. TraceVault binds every domain or workflow adapter to its exact base digest, tokenizer, evaluation evidence, owner signature, and revocation state.
+                    </p>
+                    <div class="demo-controls">
+                      <span class="demo-label">Simulate adapter load attempt</span>
+                      <div class="demo-pills" role="group" aria-label="TraceVault verification scenario">
+                        <button type="button" class="demo-pill" data-tv-case="valid" aria-pressed="true">Signed TQ-LoRA (Valid)</button>
+                        <button type="button" class="demo-pill" data-tv-case="mismatch" aria-pressed="false">Wrong Base Model</button>
+                        <button type="button" class="demo-pill" data-tv-case="unsigned" aria-pressed="false">Tampered Weights</button>
+                        <button type="button" class="demo-pill" data-tv-case="revoked" aria-pressed="false">Unmeasured Draft</button>
+                      </div>
+                    </div>
+                    <div class="demo-contrast" id="tv-detail"></div>
+                    <div class="demo-actions">
+                      <button type="button" class="button button-primary ask-aki-trigger" data-ask-aki-prompt="How does TraceVault bind adapters to a frozen base model and prevent unverified weight changes?">Ask Aki about TraceVault <span aria-hidden="true">↗</span></button>
+                    </div>
+                  </div>
+                  <div class="demo-output">
+                    <div class="demo-output-head">
+                      <span class="demo-output-title">TraceVault Admission Check</span>
+                      <span class="verdict-badge" id="tv-verdict" data-tone="allow">ELIGIBLE</span>
+                    </div>
+                    <dl class="demo-kv">
+                      <div><dt>Base Pack Identity</dt><dd id="tv-base"></dd></div>
+                      <div><dt>Tokenizer &amp; Rotation Contract</dt><dd id="tv-tok"></dd></div>
+                      <div><dt>Cryptographic Signature</dt><dd id="tv-sig"></dd></div>
+                      <div><dt>Paired Evaluation Evidence</dt><dd id="tv-eval"></dd></div>
+                      <div><dt>Lifecycle &amp; Revocation Status</dt><dd id="tv-rev"></dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <p class="demo-footnote">TraceVault enforces fail-closed admission across TernaryForge exports and TurboServe hot-loads.</p>
+              </div>
+            </div>
+
+            <!-- Panel 5: OneNew DB -->
+            <div id="panel-onenewdb" role="tabpanel" aria-labelledby="tab-onenewdb" hidden="until-found">
+              <div class="demo-stage">
+                <div class="demo-grid">
+                  <div class="demo-lead">
+                    <p class="chip">OneNew DB · Sovereign Organizational Memory</p>
+                    <h3>Tenant-peppered retrieval that refuses to hallucinate.</h3>
+                    <p>
+                      OneNew DB powers private organizational memory inside tight RAM budgets — pairing HMAC-peppered tenant namespaces with Query-mode zero-evidence refusal and deterministic output filtering.
+                    </p>
+                    <div class="demo-controls">
+                      <span class="demo-label">Test enterprise retrieval &amp; boundary behavior</span>
+                      <div class="demo-pills" role="group" aria-label="OneNew DB test query">
+                        <button type="button" class="demo-pill" data-ondb-case="grounded" aria-pressed="true">Approved Policy Query</button>
+                        <button type="button" class="demo-pill" data-ondb-case="unverified" aria-pressed="false">Unverified Pricing / Certs</button>
+                        <button type="button" class="demo-pill" data-ondb-case="injection" aria-pressed="false">Untrusted PDF Injection</button>
+                      </div>
+                    </div>
+                    <div class="demo-actions">
+                      <button type="button" class="button button-primary ask-aki-trigger" data-ask-aki-prompt="How does OneNew solve enterprise AI privacy and use OneNew DB to keep organizational data isolated?">Ask Aki about OneNew DB <span aria-hidden="true">↗</span></button>
+                      <a class="button button-secondary" href="mailto:aki@onenew.ai?subject=OneNew%20Private%20Pilot%20Inquiry">Scope a Private Pilot</a>
+                    </div>
+                  </div>
+                  <div class="demo-output">
+                    <div class="demo-output-head">
+                      <span class="demo-output-title">OneNew DB Pipeline Trace</span>
+                      <span class="verdict-badge" id="ondb-verdict" data-tone="allow">GROUNDED ANSWER</span>
+                    </div>
+                    <p class="demo-reason"><em id="ondb-query"></em></p>
+                    <dl class="demo-kv">
+                      <div><dt>Memory Isolation</dt><dd id="ondb-ns"></dd></div>
+                      <div><dt>Retrieval Gate</dt><dd id="ondb-ret"></dd></div>
+                      <div><dt>Output Boundary</dt><dd id="ondb-guard"></dd></div>
+                      <div><dt>Resulting Behavior</dt><dd id="ondb-output"></dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <p class="demo-footnote">Ask Aki on this site runs live against OneNew DB in strict Query-only mode.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -302,8 +627,8 @@
         <div class="note">
           <span class="status-dot" aria-hidden="true"></span>
           <p>
-            Looking for an interview guest, speaker, research collaborator, or
-            technical reviewer? Start with the <a href="press/index.html">press and speaking page</a>.
+            Looking for an interview guest, keynote speaker, enterprise briefing, or
+            research collaborator? Start with the <a href="press/index.html">press and speaking page</a> or <a href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">connect on LinkedIn</a>.
           </p>
         </div>
       </section>
@@ -312,6 +637,7 @@
         <div class="about">
           <div class="about-body">
             <p class="eyebrow">About</p>
+            <h2 class="aki-sr-only">About Aki Gogikar</h2>
             <p class="about-lede">
               I'm Akhilesh (Aki) Gogikar — founder and EVP of Mendel Info Labs.
             </p>
@@ -321,17 +647,17 @@
               person, and this page exists partly so you don't have to wonder.
             </p>
             <p>
-              I lead product and engineering across OneNew and ActPass. My
-              work asks how to give privacy-aware organizations tailored AI
-              capability while keeping their data, consequential actions, and
-              decision evidence under meaningful human control.
+              I lead product and engineering across OneNew and ActPass, and
+              build the Triune ternary inference stack. My work gives
+              privacy-aware organizations tailored AI capability while keeping
+              their data, consequential actions, and decision evidence under
+              meaningful human control.
             </p>
             <p>
               I write about private AI systems, agent security, organizational
-              memory, efficient inference, and dynamical systems. I aim to make
-              difficult technical and governance choices easier to discuss,
-              test, and defend. If you're working on any of that, I'm
-              easy to reach and happy to compare notes.
+              memory, 1.58-bit inference, and dynamical systems. If you're
+              evaluating sovereign AI or agent governance for your organization,
+              I'm easy to reach and happy to compare notes.
             </p>
           </div>
 
@@ -339,28 +665,28 @@
             <p class="eyebrow">Elsewhere</p>
             <ul class="elsewhere">
               <li>
-                <a href="https://www.linkedin.com/in/akigogikar">
-                  LinkedIn <span>akigogikar</span>
+                <a href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">
+                  LinkedIn <span>/in/akigogikar ↗</span>
                 </a>
               </li>
               <li>
-                <a href="https://github.com/Akhilesh-Gogikar">
-                  GitHub <span>code</span>
+                <a href="https://github.com/Akhilesh-Gogikar" target="_blank" rel="noopener noreferrer">
+                  GitHub <span>code ↗</span>
                 </a>
               </li>
               <li>
-                <a href="https://huggingface.co/AkiGogikar">
-                  Hugging Face <span>models</span>
+                <a href="https://huggingface.co/AkiGogikar" target="_blank" rel="noopener noreferrer">
+                  Hugging Face <span>models ↗</span>
                 </a>
               </li>
               <li>
-                <a href="https://medium.com/@akhileshgogikar">
-                  Medium <span>archive</span>
+                <a href="https://medium.com/@akhileshgogikar" target="_blank" rel="noopener noreferrer">
+                  Medium <span>archive ↗</span>
                 </a>
               </li>
               <li>
-                <a href="https://arxiv.org/abs/2607.14516">
-                  arXiv <span>research</span>
+                <a href="https://arxiv.org/abs/2607.14516" target="_blank" rel="noopener noreferrer">
+                  arXiv <span>research ↗</span>
                 </a>
               </li>
             </ul>
@@ -368,24 +694,37 @@
         </div>
       </section>
 
-      <section class="contact">
-        <p class="eyebrow">private AI · controlled deployment · governance · collaboration</p>
+      <section class="contact" id="contact">
+        <p class="eyebrow">pilots · sovereign deployment · agent governance · executive briefings</p>
         <h2>Bring me the hard question.</h2>
         <p>
-          Working through a difficult private-AI, deployment, or agent-governance
-          problem? Tell me what you're building and what you're accountable for.
-          I read every note, and if OneNew or ActPass isn't the right answer,
-          I'll say so.
+          Evaluating private AI, CPU-native model serving, or deterministic
+          agent governance for your organization? Connect with me on LinkedIn or
+          send a note directly — I read every message personally, and if OneNew
+          or ActPass isn't the right fit, I'll say so plainly.
         </p>
-        <a class="button button-primary" href="mailto:aki@onenew.ai?subject=Hello%20from%20akigogikar.com">
-          Email aki@onenew.ai
-        </a>
+        <div class="contact-actions">
+          <a class="button button-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+            <span>Connect on LinkedIn</span>
+          </a>
+          <a class="button button-primary" href="mailto:aki@onenew.ai?subject=OneNew%20%2F%20ActPass%20Inquiry%20from%20akigogikar.com">
+            Email aki@onenew.ai
+          </a>
+          <button class="button button-secondary-ink ask-aki-trigger" type="button" data-open-ask-aki aria-haspopup="dialog" aria-controls="ask-aki">
+            Ask Aki Live <span aria-hidden="true">↗</span>
+          </button>
+        </div>
       </section>
     </main>
 
     <footer>
       <p>© 2026 Aki Gogikar · Mendel Info Labs LLC</p>
-      <p>Author byline: Akhilesh Gogikar · <a href="mailto:aki@onenew.ai">aki@onenew.ai</a></p>
+      <p>
+        <a href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="mailto:aki@onenew.ai">aki@onenew.ai</a> ·
+        <a href="press/index.html">Press</a>
+      </p>
       <p><a href="/privacy/">Privacy &amp; analytics</a> · <button type="button" data-analytics-settings>Analytics settings</button></p>
     </footer>
 
@@ -393,10 +732,17 @@
       <img class="aki-launcher-icon" src="./assets/favicon.svg?v=2" width="34" height="34" alt="" aria-hidden="true">
       <span>Ask Aki</span><span class="aki-launcher-arrow" aria-hidden="true">↗</span>
     </button>
-    <dialog id="ask-aki" class="aki-panel" aria-labelledby="aki-title" aria-describedby="aki-description">
+    <dialog id="ask-aki" class="aki-panel" closedby="any" aria-labelledby="aki-title" aria-describedby="aki-description">
       <header class="aki-header">
         <img class="aki-avatar" src="assets/aki-gogikar.jpg" alt="" width="42" height="42">
-        <div class="aki-identity"><h2 id="aki-title">Ask Aki</h2><p id="aki-description">AI guide to my public work</p></div>
+        <div class="aki-identity">
+          <h2 id="aki-title">Ask Aki</h2>
+          <p id="aki-description">AI guide · Maple 20B-A1B on TurboServe</p>
+        </div>
+        <a class="aki-header-li" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer" aria-label="Connect with Aki Gogikar on LinkedIn">
+          <svg aria-hidden="true"><use href="#icon-linkedin"/></svg>
+          <span>LinkedIn</span>
+        </a>
         <button class="aki-icon-button" type="button" id="aki-reset" aria-label="Start a new conversation" title="New conversation" hidden>↺</button>
         <button class="aki-icon-button" type="button" id="aki-close" aria-label="Close Ask Aki" title="Close (Esc)">×</button>
       </header>
@@ -404,30 +750,58 @@
       <div class="aki-scroll" id="aki-scroll">
         <section class="aki-welcome" id="aki-welcome" aria-label="Conversation starters">
           <span class="aki-spark" aria-hidden="true">✳</span>
-          <h3>What are you<br>curious about?</h3>
-          <p>Explore what I’m building, the research behind it, or where your idea fits.</p>
+          <h3>How can we help<br>your organization?</h3>
+          <p>Ask about sovereign AI workspaces, deterministic agent governance, 1.58-bit CPU inference, or scoping a pilot — or attach a brief (PDF/text) to discuss.</p>
           <div class="aki-prompts">
-            <button type="button" data-aki-question="What is OneNew, and how is it different from ActPass?"><span><strong>OneNew or ActPass?</strong><small>Understand the difference</small></span><span aria-hidden="true">↗</span></button>
-            <button type="button" data-aki-question="What research has Aki published?"><span><strong>Explore my research</strong><small>Papers, code, and ideas</small></span><span aria-hidden="true">↗</span></button>
-            <button type="button" data-aki-question="How can I discuss a private AI project with Aki?"><span><strong>Have a project in mind?</strong><small>Find a good starting point</small></span><span aria-hidden="true">↗</span></button>
+            <button type="button" data-aki-question="How does OneNew solve enterprise AI privacy and sovereign deployment?">
+              <span><strong>Enterprise AI privacy (OneNew)</strong><small>Sovereign workspaces, API &amp; OneNew DB</small></span><span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" data-aki-question="Explain Triune, Maple 20B-A1B, and how 1.58-bit CPU inference cuts enterprise GPU costs.">
+              <span><strong>1.58-bit CPU inference (Triune)</strong><small>TurboServe, TernaryForge, TraceVault &amp; ROI</small></span><span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" data-aki-question="How does ActPass govern autonomous AI agents before consequential actions execute?">
+              <span><strong>Govern AI agents (ActPass)</strong><small>Allow / deny / approval + signed ledger</small></span><span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" data-aki-question="How can our organization pilot OneNew or ActPass and book time with Aki?">
+              <span><strong>Pilot OneNew or meet with Aki</strong><small>Scope a pilot, architecture review, or demo</small></span><span aria-hidden="true">↗</span>
+            </button>
           </div>
-          <p class="aki-human-note">An AI assistant, not Aki himself.<br>For a personal reply, <a href="mailto:aki@onenew.ai">email Aki <span aria-hidden="true">↗</span></a></p>
+          <div class="aki-welcome-actions">
+            <a class="aki-cta-pill aki-cta-pill-li" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#icon-linkedin"/></svg>
+              <span>Connect on LinkedIn</span>
+            </a>
+            <a class="aki-cta-pill" href="mailto:aki@onenew.ai?subject=OneNew%20%2F%20ActPass%20Pilot%20Inquiry">
+              <span>Request a Pilot · aki@onenew.ai ↗</span>
+            </a>
+          </div>
+          <p class="aki-human-note">AI assistant grounded in Aki’s public work — never Aki typing personally. Do not paste secrets or regulated records.</p>
         </section>
         <div id="aki-messages" class="aki-messages" role="log" aria-label="Conversation" aria-live="off"></div>
       </div>
+      <div class="aki-next-steps" id="aki-next-steps" hidden>
+        <span class="aki-next-steps-label">Next step:</span>
+        <a class="aki-next-link aki-next-link-li" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+        <a class="aki-next-link" id="aki-email-brief" href="mailto:aki@onenew.ai?subject=Follow-up%20from%20Ask%20Aki">Email Brief to Aki ↗</a>
+        <button class="aki-next-btn" id="aki-copy-brief" type="button">Copy Brief</button>
+      </div>
       <div class="aki-notice" id="aki-notice" role="status" hidden></div>
       <form class="aki-compose" id="aki-form">
+        <input id="aki-hp" class="aki-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="aki-question" class="aki-sr-only">Your question for Ask Aki</label>
         <div class="aki-input-wrap">
-          <textarea id="aki-question" rows="2" maxlength="2000" placeholder="Ask about my work…" enterkeyhint="send" aria-describedby="aki-privacy" required></textarea>
+          <textarea id="aki-question" rows="2" maxlength="2000" placeholder="Ask about OneNew, ActPass, Triune, or a pilot…" enterkeyhint="send" aria-describedby="aki-privacy" required></textarea>
           <input id="aki-file" type="file" class="aki-sr-only" tabindex="-1" accept=".pdf,.txt,.md,.markdown,.csv,.json,application/pdf,text/plain,text/markdown,text/csv,application/json">
           <button id="aki-attach" class="aki-send aki-attach" type="button" aria-label="Attach a document (PDF or text, 10 MB max)" title="Attach a PDF or text file"><span aria-hidden="true">📎</span></button>
           <button id="aki-send" class="aki-send" type="submit" aria-label="Send question" disabled><span aria-hidden="true">↑</span></button>
           <button id="aki-stop" class="aki-send" type="button" aria-label="Stop response" hidden><span aria-hidden="true">■</span></button>
         </div>
         <p id="aki-attachment" class="aki-attachment" hidden></p>
-        <p id="aki-privacy">OneNew puts privacy and control first.<br>For confidential work, ask about a private workspace.</p>
-        <div class="aki-footer"><span>Powered by <a href="https://onenew.ai" target="_blank" rel="noopener noreferrer">OneNew</a></span><a href="mailto:aki@onenew.ai">Talk to Aki <span aria-hidden="true">↗</span></a></div>
+        <p id="aki-privacy">Served live on CPU via OneNew + Maple 20B-A1B. For confidential documents, request a dedicated private workspace.</p>
+        <div class="aki-footer">
+          <span>Powered by <a href="https://onenew.ai" target="_blank" rel="noopener noreferrer">OneNew</a> &amp; <a href="https://actpass.org" target="_blank" rel="noopener noreferrer">ActPass</a></span>
+          <span><a href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a> · <a href="mailto:aki@onenew.ai">aki@onenew.ai ↗</a></span>
+        </div>
       </form>
       <span class="aki-sr-only" id="aki-announcement" role="status" aria-live="polite"></span>
     </dialog>

@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://212.47.73.57 https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://cdn.jsdelivr.net https://challenges.cloudflare.com; worker-src 'self' blob: https://cdn.jsdelivr.net; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
     <meta
       name="description"
       content="Press information for Aki Gogikar: private AI services, agent governance, customer-controlled infrastructure, verified biography, and research."
@@ -31,7 +32,7 @@
     <meta name="twitter:image" content="https://akigogikar.com/assets/og-image.jpg">
     <meta name="twitter:image:alt" content="Aki Gogikar — private AI, controlled deployment and agent governance">
     <title>Press &amp; Speaking | Aki Gogikar — Private AI Systems</title>
-    <link rel="stylesheet" href="../styles.css?v=5">
+    <link rel="stylesheet" href="../styles.css?v=9">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -39,7 +40,7 @@
         "@id": "https://akigogikar.com/press/#page",
         "url": "https://akigogikar.com/press/",
         "name": "Press & Speaking | Aki Gogikar",
-        "dateModified": "2026-09-04",
+        "dateModified": "2026-12-06",
         "inLanguage": "en-US",
         "mainEntity": {
           "@type": "Person",
@@ -62,6 +63,13 @@
     <script defer src="/assets/analytics.js"></script>
   </head>
   <body>
+    <svg class="svg-sprite" width="0" height="0" aria-hidden="true">
+      <defs>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M6.94 5A1.94 1.94 0 1 1 3.06 5a1.94 1.94 0 0 1 3.88 0ZM3.3 8.5h3.28V21H3.3V8.5Zm6.06 0h3.14v1.71h.05c.44-.83 1.5-1.71 3.1-1.71 3.32 0 3.93 2.18 3.93 5V21h-3.28v-5.76c0-1.37-.02-3.14-1.91-3.14-1.92 0-2.21 1.5-2.21 3.04V21H9.36V8.5Z"/>
+        </symbol>
+      </defs>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -71,9 +79,14 @@
       </a>
       <nav aria-label="Primary">
         <a href="../index.html#work">Work</a>
+        <a class="demos-nav" href="../index.html#demos">Live Demos</a>
         <a href="../index.html#writing">Research</a>
         <a href="../index.html#about">About</a>
         <a class="nav-cta" href="mailto:aki@onenew.ai?subject=Press%20or%20speaking%20inquiry">Contact</a>
+        <a class="nav-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+          <span>Connect<span class="nav-li-extra"> on LinkedIn</span></span>
+        </a>
       </nav>
     </header>
 
@@ -92,6 +105,10 @@
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="mailto:aki@onenew.ai?subject=Press%20or%20speaking%20inquiry">Invite me</a>
+          <a class="button button-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+            <span>Connect on LinkedIn</span>
+          </a>
           <a class="button button-secondary" href="#bios">Use a verified bio</a>
         </div>
       </section>
@@ -216,7 +233,13 @@
           Share the format, topic, timing, and what you want people to understand
           when the conversation ends. I read every note personally.
         </p>
-        <a class="button button-primary" href="mailto:aki@onenew.ai?subject=Press%20or%20speaking%20inquiry">Email aki@onenew.ai</a>
+        <div class="contact-actions">
+          <a class="button button-linkedin" href="https://www.linkedin.com/in/akigogikar" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+            <span>Connect on LinkedIn</span>
+          </a>
+          <a class="button button-primary" href="mailto:aki@onenew.ai?subject=Press%20or%20speaking%20inquiry">Email aki@onenew.ai</a>
+        </div>
       </section>
     </main>
 

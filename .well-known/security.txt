@@ -1,0 +1,5 @@
+Contact: mailto:aki@onenew.ai
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://akigogikar.com/.well-known/security.txt
+Policy: https://akigogikar.com/privacy/
