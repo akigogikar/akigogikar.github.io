@@ -66,43 +66,52 @@ const ACTPASS_SCENARIOS = {
 
 const TURBOSERVE_PROFILES = {
   single: {
-    title: 'Departmental Private Workspace (1–25 concurrent staff)',
-    fp16Mem: '40+ GB GPU VRAM',
-    fp16Infra: 'Dedicated A100 / dual-L4 GPU node + idle GPU burn',
-    int4Mem: '~12 GB GPU VRAM',
-    int4Infra: 'Dedicated cloud GPU instance + driver/CUDA ops',
-    triuneMem: '~4.8–6.5 GB System RAM',
-    triuneInfra: 'Standard sovereign CPU VM (AVX-512 / ARM Neon) · 0 GPUs',
+    title: 'Live Production Host (6-vCPU AMD EPYC · 0 GPUs)',
+    fp16Label: '20B FP16 Dense Weights (2 B/param)',
+    fp16Mem: '40 GB VRAM',
+    fp16Infra: 'Weights alone before KV cache; requires high-VRAM GPU hardware',
+    int4Label: 'Maple .triune Pack on Disk (Measured)',
+    int4Mem: '5.7 GiB',
+    int4Infra: 'Packed artifact (maple-q4k-g128-fp16-scales.triune)',
+    triuneLabel: 'Live TurboServe RSS + 8K KV (Measured)',
+    triuneMem: '6.11 GiB RAM',
+    triuneInfra: 'Running Ask Aki live on 6-vCPU AMD EPYC (0 GPUs) alongside OneNew DB',
     fp16Bar: '100',
-    int4Bar: '34',
+    int4Bar: '14',
     triuneBar: '15',
-    takeaway: 'Maple 20B-A1B activates ~1B parameters per token inside a packed .triune artifact, running Ask Aki live on CPU alongside OneNew DB.',
+    takeaway: 'Measured live on our Ask Aki host: triune-server holds Maple 20B-A1B + an 8,192-token KV cache in 6.11 GiB system RAM with zero GPUs.',
   },
   airgap: {
-    title: 'Air-Gapped / On-Premises Sovereign Enclave',
-    fp16Mem: 'Multi-GPU rack reservation',
-    fp16Infra: 'Months of GPU procurement, power/cooling & export-control friction',
-    int4Mem: 'Discrete workstation GPU',
-    int4Infra: 'Hardware SKU lock-in across regional offices or clinics',
-    triuneMem: 'Existing Xeon / EPYC / Apple Silicon host',
-    triuneInfra: 'Pure C++ TurboServe binary deploys immediately on customer CPUs',
+    title: 'Air-Gapped Sovereign CPU + OneNew DB',
+    fp16Label: '20B FP16 Dense Weights (2 B/param)',
+    fp16Mem: '40 GB VRAM',
+    fp16Infra: 'GPU procurement, drivers, power/cooling & hardware SKU lock-in',
+    int4Label: 'OneNew DB (onememdb) Live RSS (Measured)',
+    int4Mem: '9.5 MiB RAM',
+    int4Infra: 'HMAC-peppered 384-dim retrieval process within a 256 MB RSS cap',
+    triuneLabel: 'Live TurboServe + 8K KV RSS (Measured)',
+    triuneMem: '6.11 GiB RAM',
+    triuneInfra: 'Pure C++ TurboServe binary runs directly on customer CPUs',
     fp16Bar: '100',
-    int4Bar: '42',
-    triuneBar: '14',
-    takeaway: 'Eliminates the #1 blocker to sovereign enterprise AI: organizations deploy on CPU servers they already own and audit.',
+    int4Bar: '2',
+    triuneBar: '15',
+    takeaway: 'Eliminates GPU procurement for sovereign enclaves: both Maple 20B-A1B inference (6.11 GiB RSS) and OneNew DB retrieval (9.5 MiB RSS) run on standard CPUs.',
   },
   fleet: {
-    title: 'Multi-Tenant Isolated Enterprise Rollout (10 isolated units)',
-    fp16Mem: '400+ GB aggregate GPU VRAM',
-    fp16Infra: 'Prohibitive dedicated GPU-per-tenant floor cost',
-    int4Mem: '~120 GB GPU pool',
-    int4Infra: 'Shared-GPU multi-tenancy tension vs. strict isolation',
-    triuneMem: 'Dense CPU container packing + TraceVault hot-load',
-    triuneInfra: 'Frozen base pack + lightweight signed TQ-LoRA adapters per workflow',
+    title: 'Multi-Workflow Isolation (Frozen Base + TraceVault)',
+    fp16Label: 'Unshared 20B FP16 Weights per Workflow',
+    fp16Mem: '40 GB / workflow',
+    fp16Infra: 'Duplicating unquantized weights per team multiplies hardware floor',
+    int4Label: 'Shared Frozen .triune Base (Measured)',
+    int4Mem: '5.7 GiB shared',
+    int4Infra: 'Single validated base pack stays immutable across isolated workflows',
+    triuneLabel: 'Live Base RSS + Grounding Adapter (Measured)',
+    triuneMem: '6.11 GiB + 115 KB',
+    triuneInfra: 'Measured TraceVault grounding artifact (ask-aki-maple-grounding-v1.tqli = 115 KB)',
     fp16Bar: '100',
-    int4Bar: '36',
-    triuneBar: '12',
-    takeaway: 'One frozen .triune base serves multiple isolated workflows by binding kilobyte/megabyte TraceVault adapters instead of duplicating GPU clusters.',
+    int4Bar: '14',
+    triuneBar: '15',
+    takeaway: 'One frozen 5.7 GiB .triune base serves multiple isolated workflows by binding kilobyte-scale TraceVault adapters instead of duplicating GPU clusters.',
   },
 };
 
@@ -352,10 +361,13 @@ function initTurboServeDemo() {
     const data = TURBOSERVE_PROFILES[key] || TURBOSERVE_PROFILES.single;
     for (const btn of buttons) btn.setAttribute('aria-pressed', String(btn.dataset.tsProfile === key));
     document.getElementById('ts-profile-title').textContent = data.title;
+    document.getElementById('ts-fp16-label').textContent = data.fp16Label;
     document.getElementById('ts-fp16-mem').textContent = data.fp16Mem;
     document.getElementById('ts-fp16-infra').textContent = data.fp16Infra;
+    document.getElementById('ts-int4-label').textContent = data.int4Label;
     document.getElementById('ts-int4-mem').textContent = data.int4Mem;
     document.getElementById('ts-int4-infra').textContent = data.int4Infra;
+    document.getElementById('ts-triune-label').textContent = data.triuneLabel;
     document.getElementById('ts-triune-mem').textContent = data.triuneMem;
     document.getElementById('ts-triune-infra').textContent = data.triuneInfra;
     document.getElementById('ts-fp16-bar').dataset.fill = data.fp16Bar;

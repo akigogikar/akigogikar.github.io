@@ -40,10 +40,10 @@
     <meta name="twitter:image" content="https://akigogikar.com/assets/og-image.jpg">
     <meta name="twitter:image:alt" content="Aki Gogikar — private AI, controlled deployment and agent governance">
     <title>Aki Gogikar | Private AI Built Around Organizations</title>
-    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="styles.css?v=10">
     <link rel="stylesheet" href="assets/ask-aki.css?v=9">
     <script type="module" src="assets/ask-aki.js?v=9"></script>
-    <script type="module" src="assets/stack-demos.js?v=9"></script>
+    <script type="module" src="assets/stack-demos.js?v=10"></script>
     <!-- Keep this block byte-identical to jsonld.json (minus _-prefixed keys). -->
     <script type="application/ld+json">
       {
@@ -383,11 +383,11 @@
                       Private AI stalls when every deployment demands scarce GPUs. TurboServe executes packed ternary ({-1, 0, +1}) and hybrid <code>.triune</code> packs like <strong>Maple 20B-A1B</strong> (~1B active MoE parameters per token) directly on sovereign CPUs.
                     </p>
                     <div class="demo-controls">
-                      <span class="demo-label">Select enterprise deployment scenario</span>
+                      <span class="demo-label">Inspect measured footprint &amp; deployment view</span>
                       <div class="demo-pills" role="group" aria-label="Deployment profile">
-                        <button type="button" class="demo-pill" data-ts-profile="single" aria-pressed="true">Departmental Workspace</button>
-                        <button type="button" class="demo-pill" data-ts-profile="airgap" aria-pressed="false">Air-Gapped Sovereign VPC</button>
-                        <button type="button" class="demo-pill" data-ts-profile="fleet" aria-pressed="false">10-Unit Isolated Fleet</button>
+                        <button type="button" class="demo-pill" data-ts-profile="single" aria-pressed="true">Live Host (Measured)</button>
+                        <button type="button" class="demo-pill" data-ts-profile="airgap" aria-pressed="false">Air-Gapped CPU + DB</button>
+                        <button type="button" class="demo-pill" data-ts-profile="fleet" aria-pressed="false">Frozen Base + Adapter</button>
                       </div>
                     </div>
                     <div class="demo-contrast" id="ts-takeaway"></div>
@@ -401,29 +401,29 @@
                   </div>
                   <div class="demo-output">
                     <div class="demo-output-head">
-                      <span class="demo-output-title" id="ts-profile-title">Departmental Private Workspace</span>
-                      <span class="verdict-badge" data-tone="allow">LIVE BEHIND ASK AKI</span>
+                      <span class="demo-output-title" id="ts-profile-title">Live Production Host (6-vCPU AMD EPYC · 0 GPUs)</span>
+                      <span class="verdict-badge" data-tone="allow">MEASURED ON 212</span>
                     </div>
                     <div class="metric-bars">
                       <div class="metric-row">
-                        <div class="metric-row-top"><span>Conventional FP16 Dense (20B)</span><span id="ts-fp16-mem">40+ GB GPU VRAM</span></div>
+                        <div class="metric-row-top"><span id="ts-fp16-label">20B FP16 Dense Weights (2 B/param)</span><span id="ts-fp16-mem">40 GB VRAM</span></div>
                         <div class="metric-track"><div class="metric-fill" id="ts-fp16-bar" data-fill="100"></div></div>
                         <p class="metric-sub" id="ts-fp16-infra"></p>
                       </div>
                       <div class="metric-row">
-                        <div class="metric-row-top"><span>Standard 4-Bit Quantized GPU</span><span id="ts-int4-mem">~12 GB GPU VRAM</span></div>
-                        <div class="metric-track"><div class="metric-fill" id="ts-int4-bar" data-fill="34"></div></div>
+                        <div class="metric-row-top"><span id="ts-int4-label">Maple .triune Pack on Disk (Measured)</span><span id="ts-int4-mem">5.7 GiB</span></div>
+                        <div class="metric-track"><div class="metric-fill" id="ts-int4-bar" data-fill="14"></div></div>
                         <p class="metric-sub" id="ts-int4-infra"></p>
                       </div>
                       <div class="metric-row highlight">
-                        <div class="metric-row-top"><span>Maple 20B-A1B on TurboServe (.triune CPU)</span><span id="ts-triune-mem">~4.8–6.5 GB RAM</span></div>
+                        <div class="metric-row-top"><span id="ts-triune-label">Live TurboServe RSS + 8K KV (Measured)</span><span id="ts-triune-mem">6.11 GiB RAM</span></div>
                         <div class="metric-track"><div class="metric-fill" id="ts-triune-bar" data-fill="15"></div></div>
                         <p class="metric-sub" id="ts-triune-infra"></p>
                       </div>
                     </div>
                   </div>
                 </div>
-                <p class="demo-footnote">Illustrative architectural comparison; exact memory and throughput depend on context window and host CPU topology.</p>
+                <p class="demo-footnote">Measured on the live production host (6-vCPU AMD EPYC, 0 GPUs, 8,192-token KV cache) powering Ask Aki; 20B FP16 weight size shown from 2 bytes/parameter arithmetic before KV cache.</p>
               </div>
             </div>
 

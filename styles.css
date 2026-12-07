@@ -883,6 +883,7 @@ h1 em {
 .metric-fill[data-fill="15"] { width: 15%; }
 .metric-fill[data-fill="14"] { width: 14%; }
 .metric-fill[data-fill="12"] { width: 12%; }
+.metric-fill[data-fill="2"] { width: 2%; min-width: 6px; }
 
 .metric-row.highlight .metric-fill {
   background: linear-gradient(90deg, var(--cyan), var(--violet));
