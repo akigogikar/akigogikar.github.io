@@ -151,6 +151,9 @@ test('answer text fails closed on compliance, certification and pricing claims',
     assert.equal(result.blocked, true, `should block: ${text}`);
     assert.equal(result.text, BLOCKED_ANSWER);
   }
+  const safeNegation = sanitizeAnswer("I'm a read-only guide: I don't claim availability or make guarantees, but I can help you scope pilots.");
+  assert.equal(safeNegation.blocked, false);
+  assert.match(safeNegation.text, /scope pilots/);
 });
 test('ordinary answers pass through, Aki LinkedIn and trailing punctuation survive, and foreign URLs are stripped', () => {
   const clean = sanitizeAnswer('OneNew is a private AI workspace. See https://actpass.org. Connect at https://www.linkedin.com/in/akigogikar.');

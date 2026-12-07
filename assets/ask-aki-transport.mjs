@@ -87,8 +87,10 @@ export function stripThinking(rawText) {
   return { visible: hadThink ? value.trimStart() : value, thinking: false };
 }
 
-// Deterministic output filter: fails closed if an answer restates unverified compliance, certification,
+// Deterministic output filter: fails closed if an answer states unverified compliance, certification,
 // SLA or currency pricing claims (including claims echoed from visitor attachments).
+// Explicit negative disclaimers ("don't make guarantees", "no guarantees") are permitted.
+const NEGATED_GUARANTEE = /\b(?:don't|do not|never|cannot|can't|won't|will not|make no|no|without)\b[^.!?\n]{0,30}\bguarantees?\b/gi;
 const RISKY_CLAIM = /\b(?:ISO[\s/-]?\d{4,5}|SOC[\s-]?2|HITRUST|FedRAMP|PCI[\s-]?DSS|HIPAA|CCPA|certif(?:ied|ication)|accredit(?:ed|ation)|uptime|SLA|guarantee(?:d|s)?)\b|\bGDPR[\s-]?compliant\b|\d+(?:\.\d+)?\s?%\s*(?:uptime|availability)|[$€£]\s?\d|\b(?:USD|EUR|GBP|INR)\s?\d|\b\d[\d,]*(?:\.\d+)?\s?(?:USD|EUR|GBP|INR)\b/i;
 export const BLOCKED_ANSWER = 'I can’t confirm certifications, compliance status, pricing, customers or performance guarantees here — those only come from Aki directly. Email aki@onenew.ai or connect at https://www.linkedin.com/in/akigogikar and he’ll answer precisely.';
 
@@ -102,7 +104,8 @@ function stripForeignUrls(text) {
 
 export function sanitizeAnswer(text) {
   const value = String(text ?? '');
-  if (RISKY_CLAIM.test(value)) return { text: BLOCKED_ANSWER, blocked: true };
+  const withoutNegatedGuarantees = value.replace(NEGATED_GUARANTEE, ' ');
+  if (RISKY_CLAIM.test(withoutNegatedGuarantees)) return { text: BLOCKED_ANSWER, blocked: true };
   return { text: stripForeignUrls(value), blocked: false };
 }
 
