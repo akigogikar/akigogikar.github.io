@@ -75,6 +75,18 @@ html:not(.aki-ready) .ask-aki-trigger { display: none; }
 .aki-message-user .aki-message-body { line-height: 1.55; }
 .aki-message-assistant { padding-right: 6px; }
 .aki-message-pending .aki-message-body { font-size: 12.5px; color: #574d68; }
+.aki-pending-status { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 650; color: #4c358f; margin-bottom: 8px; }
+.aki-pending-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #06b6d4, #6d5dfc);
+  animation: aki-pulse 1.4s ease-in-out infinite;
+}
+.aki-pending-fact {
+  padding: 10px 12px; border-radius: 10px; background: #f6f4fc; border: 1px solid #e3ddf4;
+  border-left: 3px solid #06b6d4; font-size: 12.5px; line-height: 1.5; color: #243249;
+}
+.aki-pending-fact strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #4c358f; margin-bottom: 3px; }
+@keyframes aki-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.82); } }
 .aki-sources { margin-top: 10px; border-top: 1px solid #eeeaf3; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .aki-sources a { display: inline-block; font-size: 11px; color: #4c358f; background: #f5f2fb; border: 1px solid #e0d7f2; border-radius: 6px; padding: 4px 8px; text-decoration: none; font-weight: 600; }
 .aki-followups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -122,7 +134,7 @@ html:not(.aki-ready) .ask-aki-trigger { display: none; }
   .aki-input-wrap textarea { font-size: 16px; }
   .aki-launcher { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
 }
-@media (prefers-reduced-motion: reduce) { .aki-panel[open] { animation: none; } .aki-launcher, .aki-prompts button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .aki-panel[open] { animation: none; } .aki-launcher, .aki-prompts button { transition: none; } .aki-pending-dot { animation: none; } }
 
 .aki-attach { background: #ece8f7; color: #4a3a86; font-size: 16px !important; }
 .aki-attachment { margin: 6px 0 0; font-size: 12px; color: #4a3a86; }

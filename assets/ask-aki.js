@@ -1,6 +1,6 @@
 // Bump the ?v= on this import AND on both ask-aki tags in index.html whenever these files change,
 // otherwise returning visitors run cached JS against new markup.
-import { sendQuestion, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=10';
+import { sendQuestion, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=11';
 
 const panel = document.getElementById('ask-aki');
 const $ = id => document.getElementById(id);
@@ -18,6 +18,28 @@ let humanVerified = false;
 let lastSentAt = 0;
 const MIN_SEND_INTERVAL_MS = 2200;
 const conversationLog = [];
+const CPU_WAIT_INSIGHTS = [
+  {
+    title: 'TurboServe · Pure C++ CPU Inference',
+    text: 'TurboServe serves packed 1.58-bit ternary and .triune models directly on standard server CPUs — powering this live chat with zero GPUs.',
+  },
+  {
+    title: 'OneNew DB · Lean Sovereign Memory',
+    text: 'OneNew DB is engineered to be an order of magnitude leaner than conventional vector DBs — running HMAC-peppered 384-dim retrieval in 9.5 MiB of RAM on this host.',
+  },
+  {
+    title: 'Maple 20B-A1B · Sparse MoE Efficiency',
+    text: 'Maple 20B-A1B activates ~1B parameters per token inside a 5.7 GiB .triune pack, fitting model + 8K context into 6.11 GiB RAM on a 6-vCPU AMD EPYC.',
+  },
+  {
+    title: 'ActPass · Governance Outside the Model',
+    text: 'Prompt rules alone cannot stop prompt injection. ActPass intercepts consequential tool calls outside the LLM and seals every allow, deny, or approval into a hash-chained ledger.',
+  },
+  {
+    title: 'TernaryForge & TraceVault',
+    text: 'TernaryForge trains 1.58-bit models and TQ-LoRA adapters, while TraceVault binds every adapter to an exact frozen base digest and Ed25519 signature.',
+  },
+];
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
 
@@ -240,6 +262,25 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   panel.addEventListener('pointerup', event => { if (pressedOutside && event.target === panel && isOutside(event)) panel.close(); pressedOutside = false; });
 }
 
+function renderPendingState(container, statusText, insightIndex) {
+  const insight = CPU_WAIT_INSIGHTS[insightIndex % CPU_WAIT_INSIGHTS.length];
+  container.replaceChildren();
+  const status = document.createElement('span');
+  status.className = 'aki-pending-status';
+  const dot = document.createElement('span');
+  dot.className = 'aki-pending-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  status.append(dot, document.createTextNode(statusText));
+
+  const fact = document.createElement('span');
+  fact.className = 'aki-pending-fact';
+  const heading = document.createElement('strong');
+  heading.textContent = insight.title;
+  fact.append(heading, document.createTextNode(insight.text));
+
+  container.append(status, fact);
+}
+
 function addMessage(role, text) {
   const row = document.createElement('article');
   row.className = `aki-message aki-message-${role}`;
@@ -294,26 +335,44 @@ async function submit(message) {
   const attached = attachment;
   clearAttachment();
   addMessage('user', attached ? `${text}\n📎 ${attached.name}` : text);
-  const reply = addMessage('assistant', attached ? 'Reading your document and grounding an answer…' : 'Finding an answer in Aki’s public knowledge…');
+  const reply = addMessage('assistant', '');
   reply.row.classList.add('aki-message-pending');
+  let insightIdx = Math.floor(Math.random() * CPU_WAIT_INSIGHTS.length);
+  let pendingStatus = attached
+    ? 'Reading your document & generating on CPU…'
+    : 'Generating live on CPU (Maple 20B-A1B via TurboServe)…';
+  renderPendingState(reply.body, pendingStatus, insightIdx);
   question.value = '';
   const active = new AbortController();
   controller = active;
   let partial = '';
   updateControls(); toBottom(); announce('Ask Aki is preparing an answer.');
-  const slow = setTimeout(() => { if (!partial) reply.body.textContent = 'Reasoning over Aki’s public sources on CPU — thank you for a moment…'; }, 10000);
+  const ticker = setInterval(() => {
+    if (partial) { clearInterval(ticker); return; }
+    insightIdx = (insightIdx + 1) % CPU_WAIT_INSIGHTS.length;
+    renderPendingState(reply.body, pendingStatus, insightIdx);
+  }, 3800);
+  const slow = setTimeout(() => {
+    if (!partial) {
+      pendingStatus = 'Still generating on CPU — grounding in Aki’s public sources…';
+      renderPendingState(reply.body, pendingStatus, insightIdx);
+    }
+  }, 9000);
   try {
     const result = await sendQuestion({ config, sessionId, message: text, attachment: attached, timeoutMs: attached ? 300000 : 150000, signal: active.signal, onUpdate: update => {
       const nearBottom = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 90;
       if (update.thinking && !update.text) {
-        reply.body.textContent = 'Reasoning through Aki’s public knowledge…';
+        pendingStatus = 'Reasoning on CPU (TurboServe + OneNew DB)…';
+        if (!partial) renderPendingState(reply.body, pendingStatus, insightIdx);
       } else if (update.text) {
+        clearInterval(ticker);
         partial = update.text;
         renderMessageText(reply.body, partial);
         reply.row.classList.remove('aki-message-pending');
       }
       if (nearBottom) toBottom();
     }});
+    clearInterval(ticker);
     renderMessageText(reply.body, result.text);
     renderSources(reply.row, result.sources);
     conversationLog.push({ q: text, a: result.text });
@@ -322,12 +381,14 @@ async function submit(message) {
     toBottom();
     announce(`Ask Aki replied: ${result.text}`);
   } catch (error) {
+    clearInterval(ticker);
     if (active.signal.reason === 'reset') return;
     let message = active.signal.aborted ? 'Response stopped.' : error.name === 'TimeoutError' ? 'The answer took too long. Please try again or email Aki.' : error instanceof TypeError ? 'Couldn’t reach Ask Aki. Check your connection or email Aki.' : error.message;
     if (partial) { renderMessageText(reply.body, `${partial}\n\n[Response incomplete]`); }
     else reply.row.remove();
     notice(message, text); announce(message);
   } finally {
+    clearInterval(ticker);
     clearTimeout(slow);
     reply.row.classList.remove('aki-message-pending');
     if (controller === active) { controller = undefined; updateControls(); }
