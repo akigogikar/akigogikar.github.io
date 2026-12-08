@@ -18,7 +18,7 @@
       "name": "Aki Gogikar | Private AI Built Around Organizations",
       "isPartOf": { "@id": "https://akigogikar.com/#website" },
       "mainEntity": { "@id": "https://akigogikar.com/#person" },
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "inLanguage": "en-US"
     },
     {
@@ -29,13 +29,13 @@
       "url": "https://akigogikar.com/",
       "image": "https://akigogikar.com/assets/aki-gogikar.jpg",
       "email": "aki@onenew.ai",
-      "jobTitle": "Founder and Executive Vice President",
+      "jobTitle": "Founder",
       "worksFor": {
         "@type": "Organization",
         "name": "Mendel Info Labs LLC",
         "url": "https://www.mendelinfolabs.com"
       },
-      "description": "Akhilesh (Aki) Gogikar is the founder and Executive Vice President of Mendel Info Labs, where he leads product and engineering across OneNew and ActPass. He builds private, controlled AI systems for privacy-aware organizations and researches agent governance, organizational memory, efficient inference, machine learning systems and complexity.",
+      "description": "Akhilesh (Aki) Gogikar is the founder of Mendel Info Labs, where he leads product and engineering across OneNew and ActPass. He builds private, controlled AI systems for privacy-aware organizations and researches agent governance, organizational memory, efficient inference, machine learning systems and complexity.",
       "knowsAbout": [
         "AI governance",
         "Agent security",

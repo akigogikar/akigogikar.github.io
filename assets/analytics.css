@@ -117,7 +117,8 @@ footer:not(.colophon) [data-analytics-settings]:hover {
   .analytics-choice {
     left: max(0.85rem, env(safe-area-inset-left));
     right: max(0.85rem, env(safe-area-inset-right));
-    bottom: calc(4.35rem + env(safe-area-inset-bottom));
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+    z-index: 94;
     width: auto;
     padding: 0.95rem 1rem;
   }

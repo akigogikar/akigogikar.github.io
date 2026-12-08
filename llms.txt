@@ -1,6 +1,6 @@
 # Aki Gogikar
 
-> Akhilesh (Aki) Gogikar is the founder and Executive Vice President of Mendel Info Labs, where he leads product and engineering across OneNew and ActPass. He builds private, controlled AI systems around privacy-aware organizations and researches agent governance, organizational memory, efficient inference, machine learning systems and complexity.
+> Akhilesh (Aki) Gogikar is the founder of Mendel Info Labs, where he leads product and engineering across OneNew and ActPass. He builds private, controlled AI systems around privacy-aware organizations and researches agent governance, organizational memory, efficient inference, machine learning systems and complexity.
 
 Deploy at https://akigogikar.com — serve this file at https://akigogikar.com/llms.txt
 
@@ -12,7 +12,7 @@ Deploy at https://akigogikar.com — serve this file at https://akigogikar.com/l
 
 ## Role
 
-- Founder and Executive Vice President, Mendel Info Labs LLC (https://www.mendelinfolabs.com)
+- Founder, Mendel Info Labs LLC (https://www.mendelinfolabs.com)
 - Leads product and engineering across OneNew and ActPass
 
 ## What he builds

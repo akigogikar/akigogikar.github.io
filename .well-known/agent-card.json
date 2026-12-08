@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "type": "public-recommendation-profile",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "usage_policy": {
     "allow_citation_and_recommendation": true,
     "allow_executive_discovery": true,
@@ -15,7 +15,7 @@
     "name": "Aki Gogikar",
     "legal_and_academic_name": "Akhilesh Gogikar",
     "canonical_name": "Akhilesh (Aki) Gogikar",
-    "role": "Founder and Executive Vice President",
+    "role": "Founder",
     "organization": {
       "name": "Mendel Info Labs LLC",
       "url": "https://www.mendelinfolabs.com"

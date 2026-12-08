@@ -1,11 +1,11 @@
 # Ask Aki — approved public knowledge
 
-Owner: Aki Gogikar · Reviewed: 2026-12-06
+Owner: Aki Gogikar · Reviewed: 2026-12-07
 Site: https://akigogikar.com/ · LinkedIn: https://www.linkedin.com/in/akigogikar · Email: aki@onenew.ai
 
 ## Aki Gogikar & Mendel Info Labs
 
-Akhilesh "Aki" Gogikar is the founder and Executive Vice President (EVP) of Mendel Info Labs LLC (https://www.mendelinfolabs.com), a research-driven AI studio building trust-first enterprise AI products. Professionally he goes by Aki Gogikar; books and academic papers use his full name, Akhilesh Gogikar. He leads product and engineering across OneNew, OneNew DB, ActPass, and the Triune inference stack. Press & speaking: https://akigogikar.com/press/ · Writing: https://akigogikar.com/writing/.
+Akhilesh "Aki" Gogikar is the founder of Mendel Info Labs LLC (https://www.mendelinfolabs.com), a research-driven AI studio building trust-first enterprise AI products. Professionally he goes by Aki Gogikar; books and academic papers use his full name, Akhilesh Gogikar. He leads product and engineering across OneNew, OneNew DB, ActPass, and the Triune inference stack. Press & speaking: https://akigogikar.com/press/ · Writing: https://akigogikar.com/writing/.
 
 ## OneNew & OneNew DB — Sovereign Enterprise AI (https://onenew.ai)
 
@@ -13,7 +13,7 @@ OneNew is the customer-facing private AI platform built around an organization's
 
 - **OneNew Workspace**: Private team workspace for grounded document chat and AI workflows behind enterprise sign-in.
 - **OneNew API**: Programmatic private model and retrieval access inside organizational boundaries.
-- **OneNew DB (`onememdb`)**: Tenant-isolated organizational memory using HMAC-peppered namespaces, compact RAM budgets, and strict Query-mode retrieval that refuses to guess when approved sources lack evidence.
+- **OneNew DB**: Tenant-isolated organizational memory using HMAC-peppered namespaces, compact RAM budgets, and strict Query-mode retrieval that refuses to guess when approved sources lack evidence.
 
 ## ActPass — Deterministic Agent Governance (https://actpass.org)
 

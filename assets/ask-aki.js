@@ -1,6 +1,6 @@
 // Bump the ?v= on this import AND on both ask-aki tags in index.html whenever these files change,
 // otherwise returning visitors run cached JS against new markup.
-import { sendQuestion, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=12';
+import { sendQuestion, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=13';
 
 const panel = document.getElementById('ask-aki');
 const $ = id => document.getElementById(id);
@@ -234,8 +234,12 @@ function openPanel(triggerEl, initialPrompt) {
     loadConfig();
   }
   if (initialPrompt) {
-    if (!controller) submit(initialPrompt);
-    else { question.value = initialPrompt; updateControls(); question.focus({ preventScroll: true }); }
+    if (controller) {
+      controller.abort('replaced');
+      controller = undefined;
+      lastSentAt = 0;
+    }
+    submit(initialPrompt);
   } else {
     question.focus({ preventScroll: true });
   }
@@ -348,15 +352,20 @@ async function submit(message) {
   controller = active;
   let partial = '';
   updateControls(); toBottom(); announce('Ask Aki is preparing an answer.');
+  const startedWaitAt = Date.now();
+  const withElapsed = label => {
+    const secs = Math.max(1, Math.round((Date.now() - startedWaitAt) / 1000));
+    return secs >= 2 ? `${label.replace(/…$/, '')} (${secs}s)…` : label;
+  };
   const ticker = setInterval(() => {
     if (partial) { clearInterval(ticker); return; }
     insightIdx = (insightIdx + 1) % CPU_WAIT_INSIGHTS.length;
-    renderPendingState(reply.body, pendingStatus, insightIdx);
-  }, 3800);
+    renderPendingState(reply.body, withElapsed(pendingStatus), insightIdx);
+  }, 3200);
   const slow = setTimeout(() => {
     if (!partial) {
       pendingStatus = 'Still generating on CPU — grounding in Aki’s public sources…';
-      renderPendingState(reply.body, pendingStatus, insightIdx);
+      renderPendingState(reply.body, withElapsed(pendingStatus), insightIdx);
     }
   }, 9000);
   try {
@@ -383,7 +392,10 @@ async function submit(message) {
     announce(`Ask Aki replied: ${result.text}`);
   } catch (error) {
     clearInterval(ticker);
-    if (active.signal.reason === 'reset') return;
+    if (active.signal.reason === 'reset' || active.signal.reason === 'replaced') {
+      if (!partial) reply.row.remove();
+      return;
+    }
     let message = active.signal.aborted ? 'Response stopped.' : error.name === 'TimeoutError' ? 'The answer took too long. Please try again or email Aki.' : error instanceof TypeError ? 'Couldn’t reach Ask Aki. Check your connection or email Aki.' : error.message;
     if (partial) { renderMessageText(reply.body, `${partial}\n\n[Response incomplete]`); }
     else reply.row.remove();
