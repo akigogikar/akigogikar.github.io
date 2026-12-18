@@ -161,30 +161,42 @@ function syncNextStepsBar() {
   emailLink.href = `mailto:aki@onenew.ai?subject=${subject}&body=${body}`;
 }
 
+// Every prompt here has a stored answer (assets/ask-aki-precached.json), so follow-up chips answer instantly.
+// scripts/precache-ask-aki.mjs reads these prompts; rerun it after changing them.
+const FOLLOW_UPS = {
+  cpu: [
+    { label: 'Deploy on our CPU servers', prompt: 'How can our organization pilot OneNew on our own sovereign CPU infrastructure?' },
+    { label: 'Fully on-premises?', prompt: 'Can OneNew run fully on-premises with no data leaving our network?' },
+    { label: 'What a pilot involves', prompt: 'What does a OneNew pilot involve?' },
+  ],
+  actpass: [
+    { label: 'What is ActPass?', prompt: 'What is ActPass?' },
+    { label: 'Pilot ActPass with our agents', prompt: 'How can we scope an ActPass governance pilot with Aki?' },
+    { label: 'Before a first call', prompt: 'What does Aki need from us before a first call?' },
+  ],
+  pilot: [
+    { label: 'Before a first call', prompt: 'What does Aki need from us before a first call?' },
+    { label: 'What a pilot involves', prompt: 'What does a OneNew pilot involve?' },
+    { label: 'OneNew DB sovereign memory', prompt: 'How does OneNew DB keep organizational retrieval isolated and avoid hallucinations?' },
+  ],
+  general: [
+    { label: 'Govern AI agents (ActPass)', prompt: 'How does ActPass govern autonomous AI agents before consequential actions execute?' },
+    { label: 'What is OneNew?', prompt: 'What is OneNew?' },
+    { label: 'Scope a pilot with Aki', prompt: 'How can our organization pilot OneNew or ActPass and connect with Aki?' },
+    { label: 'Fully on-premises?', prompt: 'Can OneNew run fully on-premises with no data leaving our network?' },
+  ],
+};
+
 function suggestFollowUps(userQuestion) {
   const q = userQuestion.toLowerCase();
-  if (/triune|maple|turboserve|ternary|1\.58|cpu|forge|vault/.test(q)) {
-    return [
-      { label: 'Verify adapters with TraceVault', prompt: 'How do TernaryForge and TraceVault cryptographically bind adapters to a frozen base model?' },
-      { label: 'Deploy on our CPU servers', prompt: 'How can our organization pilot OneNew on our own sovereign CPU infrastructure?' },
-    ];
-  }
-  if (/actpass|govern|agent|allow|deny|approval|passport|ledger/.test(q)) {
-    return [
-      { label: 'OneNew + ActPass together', prompt: 'How do OneNew and ActPass work together in an enterprise deployment?' },
-      { label: 'Pilot ActPass with our agents', prompt: 'How can we scope an ActPass governance pilot with Aki?' },
-    ];
-  }
-  if (/pilot|demo|book|meet|time|connect|start|scope/.test(q)) {
-    return [
-      { label: '1.58-bit CPU cost savings', prompt: 'Explain Triune, Maple 20B-A1B, and how 1.58-bit CPU inference avoids GPU cluster lock-in.' },
-      { label: 'OneNew DB sovereign memory', prompt: 'How does OneNew DB keep organizational retrieval isolated and avoid hallucinations?' },
-    ];
-  }
-  return [
-    { label: 'Govern AI agents (ActPass)', prompt: 'How does ActPass govern autonomous AI agents before consequential actions execute?' },
-    { label: 'Scope a pilot with Aki', prompt: 'How can our organization pilot OneNew or ActPass and connect with Aki?' },
-  ];
+  const topic = /triune|maple|turboserve|ternary|1\.58|cpu|forge|vault|on-prem/.test(q) ? 'cpu'
+    : /actpass|govern|agent|allow|deny|approval|passport|ledger/.test(q) ? 'actpass'
+    : /pilot|demo|book|meet|time|connect|start|scope|call/.test(q) ? 'pilot' : 'general';
+  const asked = new Set([userQuestion.trim(), ...conversationLog.map(turn => turn.q)]);
+  const seen = new Set();
+  return [...FOLLOW_UPS[topic], ...FOLLOW_UPS.general]
+    .filter(item => !asked.has(item.prompt) && !seen.has(item.prompt) && seen.add(item.prompt))
+    .slice(0, 2);
 }
 
 function renderFollowUps(row, userQuestion) {

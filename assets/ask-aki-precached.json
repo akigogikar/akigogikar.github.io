@@ -33,6 +33,26 @@
     "How can our organization pilot OneNew or ActPass and connect with Aki?": {
       "text": "To pilot OneNew or ActPass, connect with Aki Gogikar on LinkedIn (https://www.linkedin.com/in/akigogikar) or email aki@onenew.ai with your organization, deployment boundary (VPC/on-prem/private tenant), and actions needing human sign-off. ActPass agents run on sovereign CPU, so no GPU cost—just a read-only AI guide for scope and sign-off. Next step: connect on LinkedIn or email aki@onenew.ai to scope a focused pilot.",
       "sources": []
+    },
+    "What is OneNew?": {
+      "text": "OneNew is a private AI workspace built by Mendel Info Labs, with governance (ActPass), memory (OneNew DB), and inference (TurboServe). It runs on sovereign CPU, keeps data on-prem or in private tenants, and is designed for enterprise AI products with full data sovereignty. No external cloud dependency. Connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai to scope a pilot.",
+      "sources": []
+    },
+    "What is ActPass?": {
+      "text": "ActPass is a vendor-neutral runtime governance product for consequential agent actions—managing approvals, policies, and audit trails for everything agents do on your behalf. It's not a sub-feature of OneNew; it's a separate runtime. ActPass is built for enterprise AI workflows where you need human sign-off and governance. To scope a pilot, connect on LinkedIn (https://www.linkedin.com/in/akigogikar) or email aki@onenew.ai.",
+      "sources": []
+    },
+    "What does Aki need from us before a first call?": {
+      "text": "Before your first call, Aki needs: your organization name, deployment boundary (VPC/on-prem/private tenant), and the specific actions requiring human sign-off. He'll then guide you through a focused pilot or architecture briefing. Connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai.",
+      "sources": []
+    },
+    "What does a OneNew pilot involve?": {
+      "text": "A OneNew pilot involves a private workspace, sovereign CPU serving, or ActPass agent gates—so your data stays on your network. It’s a GPU-free CPU cost advantage with full sovereignty and governance. Connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai to scope a focused pilot.",
+      "sources": []
+    },
+    "Can OneNew run fully on-premises with no data leaving our network?": {
+      "text": "OneNew can be deployed on-premises, including sovereign CPU serving, which keeps data within your network. However, the context does not explicitly confirm that it can run fully on-premises without any data leaving—pilots offer private workspaces and agent gates as options. For full on-premises deployment, you'd need to contact Aki at aki@onenew.ai to scope a pilot with your specific boundary and requirements.",
+      "sources": []
     }
   }
 }
