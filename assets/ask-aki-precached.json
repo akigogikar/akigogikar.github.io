@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-12-18T18:20:12.551Z",
+  "model": "Maple 20B-A1B via TurboServe",
+  "answers": {
+    "How does OneNew solve enterprise AI privacy and sovereign deployment?": {
+      "text": "OneNew solves enterprise AI privacy and sovereign deployment by running inference on private CPUs within your own infrastructure (VPC, on-prem, or private tenant), keeping data entirely on-prem. ActPass governs every agent action, ensuring human approval for sensitive operations. OneNew DB stores your documents and context, grounding responses in your own knowledge. This architecture lets you control data location, access, and compliance without relying on third-party clouds. Want to scope a pilot? Connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai.",
+      "sources": []
+    },
+    "Explain Triune, Maple 20B-A1B, and how 1.58-bit CPU inference cuts enterprise GPU costs.": {
+      "text": "Triune is Mendel's ternary inference stack, Maple 20B-A1B is a 20B parameter model, and 1.58-bit CPU inference cuts enterprise GPU costs by enabling CPU-only deployment without GPU hardware. For more details, connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai.",
+      "sources": []
+    },
+    "How does ActPass govern autonomous AI agents before consequential actions execute?": {
+      "text": "ActPass is a vendor-neutral runtime governance product that provides approvals, policies, and audit trails for consequential agent actions. It governs autonomous AI agents before any consequential actions execute, ensuring compliance and traceability. For details, connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai to scope a pilot.",
+      "sources": []
+    },
+    "How can our organization pilot OneNew or ActPass and book time with Aki?": {
+      "text": "To pilot OneNew or ActPass, contact Aki Gogikar at aki@onenew.ai or connect on LinkedIn. We can scope a focused pilot with sovereign CPU serving, ActPass governance layers, and OneNew DB memory. No GPU cost, just CPU. Let me know your deployment boundary and actions needing human sign-off.",
+      "sources": []
+    },
+    "How can our organization pilot OneNew on our own sovereign CPU infrastructure?": {
+      "text": "To pilot OneNew on your sovereign CPU infrastructure, contact Aki at aki@onenew.ai or connect on LinkedIn. OneNew runs on CPU-native Maple 20B-A1B via TurboServe, with ActPass providing governance and OneMemDB for your own documents. This keeps your data on-prem or in a private tenant. ActPass ensures approvals and audit trails for every agent action. No GPU cost or external dependencies. Connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai to scope a pilot.",
+      "sources": []
+    },
+    "How can we scope an ActPass governance pilot with Aki?": {
+      "text": "To scope an ActPass governance pilot, connect on LinkedIn or email aki@onenew.ai with your organization, deployment boundary (VPC/on-prem/private tenant), and specific actions requiring human sign-off. ActPass is a vendor-neutral runtime governance layer for consequential agent actions, not a sub-feature of OneNew. It enforces approvals, policies, and audit trails for agent decisions. You can scope a pilot in a private OneNew workspace or via ActPass agent gates. Connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai to scope.",
+      "sources": []
+    },
+    "How does OneNew DB keep organizational retrieval isolated and avoid hallucinations?": {
+      "text": "OneNew DB keeps retrieval isolated and reduces hallucinations by indexing your own documents with dense embeddings and strict separation of retrieval from generation. It uses vector search with controlled metadata, preventing the model from fabricating data it hasn't seen. This ensures every answer is grounded in your private knowledge base, not external sources. For a pilot, connect at https://www.linkedin.com/in/akigogikar or email aki@onenew.ai to scope a focused workspace.",
+      "sources": []
+    },
+    "How can our organization pilot OneNew or ActPass and connect with Aki?": {
+      "text": "To pilot OneNew or ActPass, connect with Aki Gogikar on LinkedIn (https://www.linkedin.com/in/akigogikar) or email aki@onenew.ai with your organization, deployment boundary (VPC/on-prem/private tenant), and actions needing human sign-off. ActPass agents run on sovereign CPU, so no GPU cost—just a read-only AI guide for scope and sign-off. Next step: connect on LinkedIn or email aki@onenew.ai to scope a focused pilot.",
+      "sources": []
+    }
+  }
+}

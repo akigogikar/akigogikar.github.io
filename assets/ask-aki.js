@@ -1,6 +1,6 @@
 // Bump the ?v= on this import AND on both ask-aki tags in index.html whenever these files change,
 // otherwise returning visitors run cached JS against new markup.
-import { sendQuestion, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=13';
+import { sendQuestion, precachedAnswer, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=14';
 
 const panel = document.getElementById('ask-aki');
 const $ = id => document.getElementById(id);
@@ -8,6 +8,7 @@ const question = $('aki-question');
 const scroll = $('aki-scroll');
 const launcher = document.querySelector('.aki-launcher');
 let config = { enabled: false };
+let precached = null;
 let loaded = false;
 let configPromise;
 let controller;
@@ -216,6 +217,8 @@ async function loadConfig() {
       const response = await fetch(new URL('./ask-aki-config.json', import.meta.url), { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000) });
       if (!response.ok) throw new Error('Unavailable');
       config = validateConfig(await response.json());
+      precached = await fetch(new URL('./ask-aki-precached.json', import.meta.url), { credentials: 'omit', signal: AbortSignal.timeout(8000) })
+        .then(r => (r.ok ? r.json() : null)).catch(() => null);
       $('aki-mode').textContent = config.enabled ? 'Live on OneNew · Maple 20B-A1B (CPU) + OneNew DB · Read-only' : 'Preview · Live chat is not connected';
     } catch {
       config = { enabled: false };
@@ -339,6 +342,22 @@ async function submit(message) {
   $('aki-welcome').hidden = true;
   const attached = attachment;
   clearAttachment();
+  const stored = precachedAnswer(precached, text, attached);
+  if (stored) {
+    // Starter question: show the answer the live model already wrote for it. Nothing is sent to the server.
+    addMessage('user', text);
+    const reply = addMessage('assistant', '');
+    renderMessageText(reply.body, stored.text);
+    renderSources(reply.row, stored.sources);
+    const note = document.createElement('p');
+    note.className = 'aki-precached-note';
+    note.textContent = `Prepared answer · written by Maple 20B-A1B${stored.generatedAt ? ` on ${stored.generatedAt}` : ''} · follow-ups are answered live`;
+    reply.row.append(note);
+    conversationLog.push({ q: text, a: stored.text });
+    syncNextStepsBar(); renderFollowUps(reply.row, text);
+    question.value = ''; updateControls(); toBottom(); announce(`Ask Aki replied: ${stored.text}`);
+    return;
+  }
   addMessage('user', attached ? `${text}\n📎 ${attached.name}` : text);
   const reply = addMessage('assistant', '');
   reply.row.classList.add('aki-message-pending');

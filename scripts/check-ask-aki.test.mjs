@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import { sendQuestion, readSSE, validateConfig, publicSources, composeMessage, sanitizeAnswer, stripThinking, isAllowedPublicUrl, isAutomatedBotAgent, isPromptExtractionAttempt, BLOCKED_ANSWER, MAX_ATTACHMENT_CHARS } from '../assets/ask-aki-transport.mjs';
+import { precachedAnswer, sendQuestion, readSSE, validateConfig, publicSources, composeMessage, sanitizeAnswer, stripThinking, isAllowedPublicUrl, isAutomatedBotAgent, isPromptExtractionAttempt, BLOCKED_ANSWER, MAX_ATTACHMENT_CHARS } from '../assets/ask-aki-transport.mjs';
 
 const config = { enabled: true, serverUrl: 'https://chat.example.test', embedId: '11111111-1111-4111-8111-111111111111' };
 const sessionId = '22222222-2222-4222-8222-222222222222';
@@ -241,4 +241,22 @@ test('namespace support does not permit arbitrary API paths or encoded separator
   for (const path of ['/aki/api', '/other', '/aki%2f', '//aki', '/aki//']) {
     assert.throws(() => validateConfig({ ...config, serverUrl: `https://chat.example.test${path}` }));
   }
+});
+
+test('precached answers match exact starter questions only and pass the output filter', () => {
+  const cache = { generatedAt: '2026-12-18T19:00:00Z', answers: {
+    'How does ActPass work?': { text: 'ActPass checks each action before it runs.', sources: [{ title: 'ActPass', url: 'https://actpass.org/' }, { title: 'x', url: 'http://evil.test/' }] },
+    'Bad': { text: 'We are SOC 2 certified and HIPAA compliant.' },
+    'Empty': { text: '  ' },
+  } };
+  const hit = precachedAnswer(cache, '  How does ActPass work?  ');
+  assert.equal(hit.text, 'ActPass checks each action before it runs.');
+  assert.equal(hit.generatedAt, '2026-12-18');
+  assert.deepEqual(hit.sources.map(s => s.url), publicSources(cache.answers['How does ActPass work?'].sources).map(s => s.url));
+  assert.equal(precachedAnswer(cache, 'how does actpass work?'), null);
+  assert.equal(precachedAnswer(cache, 'How does ActPass work?', { name: 'a.txt' }), null);
+  assert.equal(precachedAnswer(cache, 'Empty'), null);
+  assert.equal(precachedAnswer(cache, 'toString'), null);
+  assert.equal(precachedAnswer(null, 'How does ActPass work?'), null);
+  assert.equal(precachedAnswer(cache, 'Bad'), sanitizeAnswer(cache.answers.Bad.text).blocked ? null : precachedAnswer(cache, 'Bad'));
 });

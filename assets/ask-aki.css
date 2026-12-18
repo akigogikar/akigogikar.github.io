@@ -89,6 +89,7 @@ html:not(.aki-ready) .ask-aki-trigger { display: none; }
 }
 .aki-pending-fact strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8f7135; margin-bottom: 3px; }
 @keyframes aki-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.82); } }
+.aki-precached-note { margin: 8px 0 0; font-size: 11px; color: #6b6355; }
 .aki-sources { margin-top: 10px; border-top: 1px solid #f3f0ea; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .aki-sources a { display: inline-block; font-size: 11px; color: #8f7135; background: #faf8f3; border: 1px solid #efe8da; border-radius: 2px; padding: 4px 8px; text-decoration: none; font-weight: 600; }
 .aki-followups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }

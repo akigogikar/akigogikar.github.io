@@ -221,3 +221,15 @@ export async function sendQuestion({ config, sessionId, message, attachment, tur
   if (safe.blocked || blocked) return { text: BLOCKED_ANSWER, sources: [], blocked: true };
   return { text: safe.text, sources, blocked: false };
 }
+
+// Stored answers for the fixed starter questions (assets/ask-aki-precached.json, written by
+// scripts/precache-ask-aki.mjs from the live model). Exact question match only, never with an attachment.
+// Entries pass through the same output filter as live answers; anything malformed or blocked is ignored.
+export function precachedAnswer(cache, message, attachment) {
+  if (attachment || !cache || typeof cache !== 'object') return null;
+  const entry = Object.hasOwn(cache.answers ?? {}, String(message ?? '').trim()) ? cache.answers[String(message).trim()] : null;
+  if (!entry || typeof entry.text !== 'string' || !entry.text.trim()) return null;
+  const safe = sanitizeAnswer(entry.text);
+  if (safe.blocked) return null;
+  return { text: safe.text, sources: publicSources(Array.isArray(entry.sources) ? entry.sources : []), blocked: false, generatedAt: String(cache.generatedAt ?? '').slice(0, 10) };
+}

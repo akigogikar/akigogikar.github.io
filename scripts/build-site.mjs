@@ -28,6 +28,7 @@ const files = [
   'assets/ask-aki.js',
   'assets/ask-aki-transport.mjs',
   'assets/ask-aki-config.json',
+  'assets/ask-aki-precached.json',
   'assets/stack-demos.js',
   'assets/analytics.css',
   'assets/analytics.js',
