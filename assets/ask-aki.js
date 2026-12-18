@@ -1,6 +1,6 @@
 // Bump the ?v= on this import AND on both ask-aki tags in index.html whenever these files change,
 // otherwise returning visitors run cached JS against new markup.
-import { sendQuestion, precachedAnswer, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=14';
+import { sendQuestion, precachedAnswer, validateConfig, isAllowedPublicUrl, isAutomatedBotAgent, MAX_ATTACHMENT_CHARS } from './ask-aki-transport.mjs?v=15';
 
 const panel = document.getElementById('ask-aki');
 const $ = id => document.getElementById(id);
